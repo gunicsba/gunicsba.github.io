@@ -1,5 +1,6 @@
 
 <html>
+<meta charset="utf-8">
 
 <link
   href="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.css"
@@ -62,6 +63,26 @@
         #map {
 					height: 300px;
 				}
+				.userscript {
+					background: #eaf2e0;
+					border: 1px solid #7fa92a;
+					border-radius: 8px;
+					padding: 4px 16px 10px;
+					margin-bottom: 20px;
+				}
+				.userscript .step { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; }
+				.userscript .num {
+					flex: none; width: 26px; height: 26px; border-radius: 50%;
+					background: #7fa92a; color: #fff; font-weight: bold;
+					display: inline-flex; align-items: center; justify-content: center;
+				}
+				.userscript a.btn {
+					display: inline-block; margin-top: 6px; padding: 8px 12px; border-radius: 5px;
+					background: #5499c7; color: #fff; text-decoration: none; font-weight: bold;
+				}
+				.userscript a.btn:hover { background: #7fa92a; }
+				.userscript .shot { max-width: 100%; margin-top: 8px; border-radius: 8px; border: 1px solid #ccc; }
+				.userscript code { background: #fff; padding: 1px 4px; border-radius: 4px; }
 				#nomap {
 					position: absolute;
   				top: 0;
@@ -73,7 +94,69 @@
 <body>
 	<h1> Egységes kérelem területalapú támogatás -> AgOpen KML konverter</h1>
 	<div class="container">
-	<br>
+	<div class="userscript">
+		<h3>Egyszerű módszer: userscript (Tampermonkey)</h3>
+		<p>
+			Egy böngészőbe telepített kis script elvégzi helyetted a fejlesztői eszközös másolgatást:
+			amikor az e-kérelemben megnyitod a térképnézetet, elkapja a táblákat, és egy gombnyomással
+			EOV shape-zipként letölti őket. Ezt utána KML-lé alakíthatod AgOpenGPS-hez.
+		</p>
+
+		<div class="step"><span class="num">1</span><div>
+			<strong>Telepítsd a Tampermonkey bővítményt.</strong><br>
+			Google Chrome-ban teszteltük:
+			<a href="https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo" target="_blank" rel="noopener">Tampermonkey – Chrome Web Store</a>.
+			Más böngészőkhöz: <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener">tampermonkey.net</a>.
+		</div></div>
+
+		<div class="step"><span class="num">2</span><div>
+			<strong>Telepítsd a scriptet.</strong><br>
+			Kattints erre a linkre, és a Tampermonkey felajánlja a telepítést (<em>Telepítés</em> / <em>Install</em>):<br>
+			<a class="btn" href="Ekerelem_shape-zip_downloader.user.js" target="_blank">e-kérelem shape-zip downloader telepítése</a>
+		</div></div>
+
+		<div class="step"><span class="num">3</span><div>
+			<strong>Lépj be az e-kérelembe, és nyisd meg a saját adatok oldalt.</strong><br>
+			A script csak ezen az oldalon fut:
+			<a href="https://e-kerelem.mvh.allamkincstar.gov.hu/enter/webform/mekir/sajatadat/BizonylatElovalasztoMekirSajatAdat.xhtml" target="_blank" rel="noopener">BizonylatElovalasztoMekirSajatAdat</a>
+			(menüből: <em>Elektronikus kérelemkezelés → Mezőgazdasági és Környezeti Információs Rendszer → MEKIR – MEPAR saját adatok megtekintése</em>).
+			A jobb alsó sarokban megjelenik az <em>e-kérelem shape-zip</em> panel. Ha nem látod, frissítsd az oldalt (F5).
+		</div></div>
+
+		<div class="step"><span class="num">4</span><div>
+			<strong>Nyisd meg a kérelem térképnézetét.</strong><br>
+			Amikor a térkép betölti a táblákat, a panel kiírja, hány táblát kapott el
+			(pl. <em>„36 poligon elkapva (tter: 36)”</em>).
+			Ha a <em>Gyűjtés több térképnézeten át</em> be van pipálva, több kérelem / térképnézet táblái is összegyűlnek
+			(duplikáció nélkül). A <em>Törlés</em> gomb üríti a listát.
+		</div></div>
+
+		<div class="step"><span class="num">5</span><div>
+			<strong>Állítsd be az évet, és töltsd le.</strong><br>
+			Az <em>Év a névben</em> mezőbe a kérelem évét írd. A <em>Shape-zip letöltése</em> gomb egy
+			<code>ekerelem_&lt;dátum&gt;-&lt;idő&gt;.zip</code> fájlt ment (shp/shx/dbf/prj/cpg, EOV vetület).
+			A táblák neve <code>sorszám_év_méret</code> lesz, pl. <code>1_2026_3.54ha</code>.
+			<br><img class="shot" src="img/ekerelem_userscript_panel.png" alt="Az e-kérelem shape-zip panel 36 elkapott táblával, letöltés után">
+			<br><small>A panel letöltés után: 36 tábla elkapva és elmentve.</small>
+		</div></div>
+
+		<div class="step"><span class="num">6</span><div>
+			<strong>Alakítsd KML-lé.</strong><br>
+			Nyisd meg a <a href="shape_kml.html">Shape (EOV) → KML konvertert</a> (a panel <em>EOV konverter megnyitása</em> gombja is ide visz),
+			töltsd be a zipet, és töltsd le a KML-t. A táblák <code>e-kérelem 2026 - 1_2026_3.54ha</code> néven jelennek meg;
+			a <em>Rendszerezve letöltés</em> egy mappába teszi őket.
+		</div></div>
+
+		<p><small>
+			A shape mezői: <code>telepules</code>, <code>hrsz</code> (= a tábla neve), <code>sorszam</code>, <code>nev</code>, <code>ev</code>,
+			<code>terulet_m2</code>, <code>terulet_ha</code>. A terület a poligonból számolt érték, nem az igényelt terület.
+			Blokkazonosító nincs benne, mert a térkép nem küldi el.
+			A script csak a böngésződben fut, semmilyen adatot nem küld el sehova: azt menti el, amit az e-kérelem oldal amúgy is letölt.
+			Forráskód: <a href="Ekerelem_shape-zip_downloader.user.js" target="_blank">Ekerelem_shape-zip_downloader.user.js</a>.
+		</small></p>
+	</div>
+
+	<h3>A régi, kézi módszer (fejlesztői eszközökkel)</h3>
 	<a href="https://e-kerelem.mvh.allamkincstar.gov.hu/enter/webform/mekir/sajatadat/BizonylatElovalasztoMekirSajatAdat.xhtml">BizonylatElovalasztoMekirSajatAdat megnyitása (katt a képre)<img src="img/ekerelem_1.png"></img></a>
 	<br><br>
 	F12 gombot megnyomva a fejlesztői eszközöket kapcsoljuk be. Így láthatóvá válik minden adat amit a távoli szerver elküld a böngészőnek.

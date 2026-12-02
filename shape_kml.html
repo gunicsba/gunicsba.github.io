@@ -771,6 +771,13 @@ function downloadAsKMLOrganized(){
 
     kml += '  <Folder>\n    <name>' + _escapeXml(settlement) + ' (' + arr.length + ')</name>\n';
 
+    // e-kérelem táblák: nincs külterület/belterület, egy mappába kerülnek
+    if(settlement.indexOf('e-kérelem') === 0){
+      arr.forEach(function(it){ kml += _placemarkXml(it.name, it.coords); });
+      kml += '  </Folder>\n';
+      return;
+    }
+
     if(kul.length){
       kml += '    <Folder>\n      <name>' + _escapeXml(settlement) + ' külterület (' + kul.length + ')</name>\n';
       kul.forEach(function(it){ kml += _placemarkXml(it.name, it.coords); });
