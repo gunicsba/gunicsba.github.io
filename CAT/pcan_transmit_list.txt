@@ -1,0 +1,56 @@
+﻿; === CAT D3 implement probe - PCAN-Explorer transmit list ===
+; Extended (29-bit) IDs, 250 kbit/s. ID shown in decimal with 'x' suffix.
+; SAFETY: start listen-only; implement/boom lowered; one key = abort.
+;
+; --- TEST A: Address Claim (NAME identical class to A1: mfg8 func129 VS1 IG2) ---
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100810220,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func129 VS1 IG2"
+;
+; --- TEST A: 0x18FDDB80 byte2 sweep 0x00..0x0F (rest FF, like A1) ---
+ID=419289984x,Type=D,Length=8,Data=FFFF00FFFFFFFFFF,IDFormat=hex,Comment="FDDB byte2=0x00"
+ID=419289984x,Type=D,Length=8,Data=FFFF01FFFFFFFFFF,IDFormat=hex,Comment="FDDB byte2=0x01"
+ID=419289984x,Type=D,Length=8,Data=FFFF02FFFFFFFFFF,IDFormat=hex,Comment="FDDB byte2=0x02"
+ID=419289984x,Type=D,Length=8,Data=FFFF03FFFFFFFFFF,IDFormat=hex,Comment="FDDB byte2=0x03"
+ID=419289984x,Type=D,Length=8,Data=FFFF04FFFFFFFFFF,IDFormat=hex,Comment="FDDB byte2=0x04"
+ID=419289984x,Type=D,Length=8,Data=FFFF05FFFFFFFFFF,IDFormat=hex,Comment="FDDB byte2=0x05"
+ID=419289984x,Type=D,Length=8,Data=FFFF06FFFFFFFFFF,IDFormat=hex,Comment="FDDB byte2=0x06"
+ID=419289984x,Type=D,Length=8,Data=FFFF07FFFFFFFFFF,IDFormat=hex,Comment="FDDB byte2=0x07"
+ID=419289984x,Type=D,Length=8,Data=FFFF08FFFFFFFFFF,IDFormat=hex,Comment="FDDB byte2=0x08"
+ID=419289984x,Type=D,Length=8,Data=FFFF09FFFFFFFFFF,IDFormat=hex,Comment="FDDB byte2=0x09"
+ID=419289984x,Type=D,Length=8,Data=FFFF0AFFFFFFFFFF,IDFormat=hex,Comment="FDDB byte2=0x0A"
+ID=419289984x,Type=D,Length=8,Data=FFFF0BFFFFFFFFFF,IDFormat=hex,Comment="FDDB byte2=0x0B"
+ID=419289984x,Type=D,Length=8,Data=FFFF0CFFFFFFFFFF,IDFormat=hex,Comment="FDDB byte2=0x0C"
+ID=419289984x,Type=D,Length=8,Data=FFFF0DFFFFFFFFFF,IDFormat=hex,Comment="FDDB byte2=0x0D"
+ID=419289984x,Type=D,Length=8,Data=FFFF0EFFFFFFFFFF,IDFormat=hex,Comment="FDDB byte2=0x0E"
+ID=419289984x,Type=D,Length=8,Data=FFFF0FFFFFFFFFFF,IDFormat=hex,Comment="FDDB byte2=0x0F"
+;
+; --- Identification requests (PGN EA00) from SA80 to A1 ---
+ID=418029952x,Type=D,Length=3,Data=DAFE00,IDFormat=hex,Comment="Request Software ID FEDA"
+ID=418029952x,Type=D,Length=3,Data=EBFE00,IDFormat=hex,Comment="Request Component ID FEEB"
+ID=418029952x,Type=D,Length=3,Data=C5FD00,IDFormat=hex,Comment="Request ECU ID FDC5"
+ID=418029952x,Type=D,Length=3,Data=8EFC00,IDFormat=hex,Comment="Request FC8E Functionalities"
+;
+; --- TEST B: NAME variants (function x IG x VS). Extend func to 128..255 as needed. ---
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100800020,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func128 VS0 IG2"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100800220,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func128 VS1 IG2"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100800030,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func128 VS0 IG3"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100800230,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func128 VS1 IG3"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100810020,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func129 VS0 IG2"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100810220,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func129 VS1 IG2"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100810030,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func129 VS0 IG3"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100810230,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func129 VS1 IG3"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100820020,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func130 VS0 IG2"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100820220,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func130 VS1 IG2"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100820030,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func130 VS0 IG3"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100820230,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func130 VS1 IG3"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100830020,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func131 VS0 IG2"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100830220,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func131 VS1 IG2"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100830030,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func131 VS0 IG3"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100830230,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func131 VS1 IG3"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100840020,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func132 VS0 IG2"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100840220,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func132 VS1 IG2"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100840030,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func132 VS0 IG3"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100840230,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func132 VS1 IG3"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100850020,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func133 VS0 IG2"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100850220,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func133 VS1 IG2"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100850030,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func133 VS0 IG3"
+ID=418316160x,Type=D,Length=8,Data=DEBC1A0100850230,IDFormat=hex,Comment="AddrClaim SA80 mfg8 func133 VS1 IG3"
