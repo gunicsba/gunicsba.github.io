@@ -26,6 +26,7 @@
     .pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px} .pics figure{margin:0}
     .tbl{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:15px}
     th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid rgba(148,163,184,.25);vertical-align:top} th{color:var(--muted);font-size:13px}
+      .tbl code { white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -58,28 +59,36 @@
     <ol class="steps">
       <li><b>Csomagold ki a ZIP-et</b> egy mappába. Ha a Windows figyelmeztet a programra: További információ → Futtatás mindenképp.</li>
       <li><b>Indítsd el a hubot:</b> <code>1_hub.bat</code>. Az ablak maradjon nyitva. Ha a tűzfal kérdez, magánhálózatra elég engedélyezni.</li>
-      <li><b>Állítsd be a terminált:</b> Configure → Configure CAN Hardware, a driver legyen <b>Proemion CANlink</b>, a cím <code>127.0.0.1</code>. Utána Control → Start/Stop.</li>
+      <li><b>Állítsd be a terminált:</b> Configure → Configure CAN Hardware, a driver legyen <b>Proemion CANlink</b>, a cím <code>127.0.0.1:30000</code>. Utána Control → Start/Stop.</li>
       <li><b>Indítsd el a munkagépet:</b> <code>2_munkagep_HU.bat</code>. Pár másodperc múlva megjelenik a terminál bal oldalán, kattints rá.</li>
       <li><b>Indítsd el a traktort:</b> <code>3_traktor_tractor.bat</code>. Ettől lesz sebesség és TLT fordulat.</li>
     </ol>
+
+    <p>A hubon minden port ugyanaz a busz, de programonként külön portot használunk: <code>30000</code> terminál, <code>30001</code> TC, <code>30002</code> munkagép, <code>30003</code> traktor.</p>
 
     <h2>Mit próbálj ki?</h2>
     <ul>
       <li><b>BE/KI:</b> elindul a szabályzás, az AKT nyomás beáll a CÉL értékre. A célt a mezőre kattintva írhatod át.</li>
       <li><b>Bemenet:</b> nullpont, osztó és hibahatárok az összes analóg bemenethez.</li>
       <li><b>Kimenet:</b> arányos PWM, kétirányú vagy impulzusos (levegős) szelep.</li>
-      <li><b>Teszt:</b> a kimenetek egyenként állíthatók, mellettük látszik az összes bemenet. Előbb állítsd meg a traktort (<code>speed 0</code>), és legyen kikapcsolva a szabályzás.</li>
+      <li><b>Teszt:</b> a kimenetek egyenként állíthatók, mellettük látszik az összes bemenet. Előbb állítsd meg a traktort (<code>0</code> gomb), és legyen kikapcsolva a szabályzás.</li>
       <li><b>Buszadat:</b> mit küld a traktor.</li>
       <li><b>Geometria:</b> sorok, sortáv, csatlakozás.</li>
     </ul>
-    <p>A munkagép és a traktor ablakába parancsot is írhatsz, Enterrel a végén:</p>
+    <p>A traktor ablakában egy-egy gombot nyomj, Enter nem kell. Minden nyomás kicsit más lépés, a kis- és nagybetű számít:</p>
     <div class="tbl"><table>
-      <tr><th>Ablak</th><th>Parancs</th><th>Mi történik</th></tr>
-      <tr><td>Traktor</td><td><code>speed 8</code></td><td>8 km/h</td></tr>
-      <tr><td>Traktor</td><td><code>pto 1000</code></td><td>1000-es TLT fordulat</td></tr>
-      <tr><td>Munkagép</td><td><code>supply 50</code></td><td>Leesik a betáp nyomás. Ha az AIN3-nál be van állítva az alsó határ, riaszt.</td></tr>
-      <tr><td>Munkagép</td><td><code>sensor 0 0</code></td><td>Kihúzott nyomásszenzor</td></tr>
-      <tr><td>Munkagép</td><td><code>din 0 1</code></td><td>Bekapcsolt munkakapcsoló</td></tr>
+      <tr><th>Gomb</th><th>Mi történik</th></tr>
+      <tr><td><code>S</code> / <code>s</code></td><td>Gyorsít / lassít, 0,2–0,4 km/h</td></tr>
+      <tr><td><code>P</code> / <code>p</code></td><td>TLT fel / le, 200–400 fordulat</td></tr>
+      <tr><td><code>H</code> / <code>h</code></td><td>Függesztés emel / enged, 5–15 %</td></tr>
+      <tr><td><code>0</code></td><td>Megáll</td></tr>
+    </table></div>
+    <p>A munkagép ablakába parancsot írhatsz, Enterrel a végén:</p>
+    <div class="tbl"><table>
+      <tr><th>Parancs</th><th>Mi történik</th></tr>
+      <tr><td><code>supply 50</code></td><td>Leesik a betáp nyomás. Ha az AIN3-nál be van állítva az alsó határ, riaszt.</td></tr>
+      <tr><td><code>sensor 0 0</code></td><td>Kihúzott nyomásszenzor</td></tr>
+      <tr><td><code>din 0 1</code></td><td>Bekapcsolt munkakapcsoló</td></tr>
     </table></div>
     <div class="pics" style="margin-top:18px"><figure><img src="/ISOBUS/otthoni_proba/hu_1001.png" alt="Bemenet kalibráció" width="630" height="480" loading="lazy"><figcaption>Bemenet kalibráció</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/hu_1003.png" alt="Teszt" width="630" height="480" loading="lazy"><figcaption>Teszt</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/hu_1100.png" alt="Alacsony betáp nyomás" width="630" height="480" loading="lazy"><figcaption>Alacsony betáp nyomás</figcaption></figure></div>
 
@@ -101,12 +110,14 @@
       <tr><td><a href="https://github.com/gunicsba/AgIsoKrumpliulteto">Krumpliültető</a></td><td>Képernyők és tervezési jegyzet</td><td>Firmware még nincs</td></tr>
       <tr><td><a href="https://github.com/leompa/ESP32_ISOBUS">Kombájn fordulatszám-figyelő</a> (leompa)</td><td>4 fordulatszám-érzékelő, UDP</td><td>ISOBUS kijelzés még tervben</td></tr>
     </table></div>
+    <p>Még több: <a href="https://github.com/Open-Agriculture/AgIsoStack-plus-plus/discussions/1035">ki mire használja az AgIsoStack++-t</a> (angol). Sujan nyitotta a témát, a sajátodat is beírhatod.</p>
 
     <h2>Saját képernyő</h2>
     <p>A kinézet egy Python fájlban van (<code>tools/make_pool.py</code>). A <code>vt-render</code> CAN busz és terminál nélkül képet készít belőle, az oldal képei is így készültek. A Windowsos változat a <a href="https://github.com/Open-Agriculture/AgIsoVirtualTerminal/releases">terminál kiadásai</a> közt van.</p>
 
     <h2>Ha nem megy</h2>
     <ul>
+      <li><b>A VT újra és újra eldobja a munkagépet</b> („the device did not answer”): indítsd újra a Windowst. Nálunk a gépen belüli hálózat akadozott, és ez megoldotta.</li>
       <li><b>A hub ablaka hibával megáll:</b> nincs Python, vagy már fut egy hub.</li>
       <li><b>„No connection”:</b> a hubot kell először elindítani.</li>
       <li><b>Nincs Proemion CANlink a listában:</b> régebbi a terminál, lásd a letöltésnél.</li>
