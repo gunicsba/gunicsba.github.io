@@ -26,6 +26,7 @@
     .pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px} .pics figure{margin:0}
     .tbl{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:15px}
     th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid rgba(148,163,184,.25);vertical-align:top} th{color:var(--muted);font-size:13px}
+      .tbl code { white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -58,28 +59,36 @@
     <ol class="steps">
       <li><b>Extract the ZIP</b> to a folder. If Windows warns about the program: More info → Run anyway.</li>
       <li><b>Start the hub:</b> <code>1_hub.bat</code>. Leave its window open. If the firewall asks, private networks are enough.</li>
-      <li><b>Set up the terminal:</b> Configure → Configure CAN Hardware, driver <b>Proemion CANlink</b>, address <code>127.0.0.1</code>. Then Control → Start/Stop.</li>
+      <li><b>Set up the terminal:</b> Configure → Configure CAN Hardware, driver <b>Proemion CANlink</b>, address <code>127.0.0.1:30000</code>. Then Control → Start/Stop.</li>
       <li><b>Start the implement:</b> <code>2_implement_EN.bat</code>. It shows up on the left of the terminal after a few seconds; click it.</li>
       <li><b>Start the tractor:</b> <code>3_traktor_tractor.bat</code>. This gives you speed and PTO.</li>
     </ol>
+
+    <p>All ports of the hub are the same bus, but we use one per program: <code>30000</code> terminal, <code>30001</code> TC, <code>30002</code> implement, <code>30003</code> tractor.</p>
 
     <h2>What to try</h2>
     <ul>
       <li><b>ON/OFF:</b> starts the control, and ACTUAL settles at TARGET. Click a target to change it.</li>
       <li><b>Inputs:</b> zero point, divisor and fault limits for every analog input.</li>
       <li><b>Outputs:</b> proportional PWM, two-way or timed (air) valve.</li>
-      <li><b>Test:</b> set the outputs one by one and see all inputs next to them. Stop the tractor first (<code>speed 0</code>) and switch the control off.</li>
+      <li><b>Test:</b> set the outputs one by one and see all inputs next to them. Stop the tractor first (<code>0</code> key) and switch the control off.</li>
       <li><b>Bus data:</b> what the tractor sends.</li>
       <li><b>Geometry:</b> rows, row spacing, connection.</li>
     </ul>
-    <p>You can also type commands into the implement and tractor windows, then press Enter:</p>
+    <p>The tractor window takes single keys, no Enter needed. Every press is a slightly different step, and upper and lower case differ:</p>
     <div class="tbl"><table>
-      <tr><th>Window</th><th>Command</th><th>What happens</th></tr>
-      <tr><td>Tractor</td><td><code>speed 8</code></td><td>8 km/h</td></tr>
-      <tr><td>Tractor</td><td><code>pto 1000</code></td><td>PTO at 1000 rpm</td></tr>
-      <tr><td>Implement</td><td><code>supply 50</code></td><td>The supply pressure drops. It raises an alarm if the low limit is set on AIN3.</td></tr>
-      <tr><td>Implement</td><td><code>sensor 0 0</code></td><td>Unplugged pressure sensor</td></tr>
-      <tr><td>Implement</td><td><code>din 0 1</code></td><td>Work switch on</td></tr>
+      <tr><th>Key</th><th>What happens</th></tr>
+      <tr><td><code>S</code> / <code>s</code></td><td>Faster / slower, 0.2–0.4 km/h</td></tr>
+      <tr><td><code>P</code> / <code>p</code></td><td>PTO up / down, 200–400 rpm</td></tr>
+      <tr><td><code>H</code> / <code>h</code></td><td>Hitch up / down, 5–15 %</td></tr>
+      <tr><td><code>0</code></td><td>Stop</td></tr>
+    </table></div>
+    <p>The implement window takes commands, with Enter at the end:</p>
+    <div class="tbl"><table>
+      <tr><th>Command</th><th>What happens</th></tr>
+      <tr><td><code>supply 50</code></td><td>The supply pressure drops. It raises an alarm if the low limit is set on AIN3.</td></tr>
+      <tr><td><code>sensor 0 0</code></td><td>Unplugged pressure sensor</td></tr>
+      <tr><td><code>din 0 1</code></td><td>Work switch on</td></tr>
     </table></div>
     <div class="pics" style="margin-top:18px"><figure><img src="/ISOBUS/otthoni_proba/en_1001.png" alt="Input calibration" width="630" height="480" loading="lazy"><figcaption>Input calibration</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/en_1003.png" alt="Test" width="630" height="480" loading="lazy"><figcaption>Test</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/en_1100.png" alt="Low supply pressure" width="630" height="480" loading="lazy"><figcaption>Low supply pressure</figcaption></figure></div>
 
@@ -101,6 +110,7 @@
       <tr><td><a href="https://github.com/gunicsba/AgIsoKrumpliulteto">Potato planter</a></td><td>Screens and design notes (Hungarian)</td><td>No firmware yet</td></tr>
       <tr><td><a href="https://github.com/leompa/ESP32_ISOBUS">Combine shaft speed monitor</a> (leompa)</td><td>4 speed sensors, UDP</td><td>ISOBUS display still planned</td></tr>
     </table></div>
+    <p>More: <a href="https://github.com/Open-Agriculture/AgIsoStack-plus-plus/discussions/1035">what others build with AgIsoStack++</a>. Sujan started the thread, and you can add your own project.</p>
 
     <h2>Your own screens</h2>
     <p>The screens are defined in one Python file (<code>tools/make_pool.py</code>). <code>vt-render</code> turns it into pictures without a CAN bus or a terminal; the pictures on this page were made with it. The Windows version is among the <a href="https://github.com/Open-Agriculture/AgIsoVirtualTerminal/releases">terminal's releases</a>.</p>
