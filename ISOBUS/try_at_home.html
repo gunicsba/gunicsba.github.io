@@ -46,7 +46,7 @@
     <ul>
       <li><b>Hub:</b> the shared "CAN bus" that the others connect to.</li>
       <li><b>Terminal:</b> AgIsoVirtualTerminal, in place of the tractor's display.</li>
-      <li><b>Virtual implements:</b> a strip-till machine, a sprayer, a seeder, a potato planter, a relay block and a combine shaft speed monitor. Each is the real control program, on a simulated machine. Several can run at once.</li>
+      <li><b>Virtual implements:</b> a strip-till machine, a sprayer, a seeder, a potato planter, a relay block and a combine shaft speed monitor. Each is the real control program, on a simulated machine. Several can run at once. There is also a plain template machine, the start of your own.</li>
       <li><b>Virtual tractor:</b> sends speed, PTO speed and hitch position.</li>
     </ul>
     <figure><img src="/ISOBUS/otthoni_proba/harom_munkagep.png" alt="Three implements on the terminal at once, with the sprayer in front (its screens are in Hungarian)" width="788" height="513" loading="lazy"><figcaption>Three implements on the terminal at once, with the sprayer in front (its screens are in Hungarian)</figcaption></figure>
@@ -70,6 +70,7 @@
       <tr><td><code>ShaftSpeeds.exe</code></td><td>Combine shaft speed monitor (leompa)</td><td><a href="https://github.com/gunicsba/leompa-ESP32_ISOBUS/tree/0fbdba2c441887163377af231f3244e923618ba9">0fbdba2</a></td></tr>
       <tr><td><code>IopLoader.exe</code></td><td>IOP loader, puts any set of screens on the terminal (Miklos Marton)</td><td><a href="https://github.com/Open-Agriculture/AgIsoStack-plus-plus/tree/7518c62923f8c50c0eab045ce35b8e454d04ac15/examples/virtual_terminal/iop_load_tester">7518c62</a></td></tr>
       <tr><td><code>Piano.exe</code></td><td>Piano, for trying the sounds of the terminal</td><td><a href="https://github.com/gunicsba/AgIsoPiano/tree/2265c9e044874b850e3357ac53285b0a91434275">2265c9e</a></td></tr>
+      <tr><td><code>TemplateMachine.exe</code></td><td>Template machine, the start of your own implement</td><td><a href="https://github.com/gunicsba/AgIsoImplementBase/releases/tag/v0.3.0">0.3.0</a></td></tr>
     </table></div>
 
     <h2>Starting it</h2>
@@ -77,7 +78,7 @@
       <li><b>Extract the ZIP</b> to a folder. If Windows warns about the program: More info → Run anyway.</li>
       <li><b>Start the hub:</b> <code>1_hub.bat</code>. Leave its window open. The page that opens in the browser (<code>http://127.0.0.1:30080</code>) shows who is on the bus. If the firewall asks, private networks are enough.</li>
       <li><b>Set up the terminal:</b> Configure → Configure CAN Hardware, driver <b>Proemion CANlink</b>, address <code>127.0.0.1:30000</code>. Then Control → Start/Stop.</li>
-      <li><b>Start an implement:</b> <code>2_strip_till.bat</code> is the strip-till machine, <code>4_sprayer.bat</code> the sprayer, <code>5_seeder.bat</code> the seeder, <code>6_potato_planter.bat</code> the potato planter, <code>7_relay_block.bat</code> the relay block, <code>8_shaft_speeds.bat</code> the shaft speed monitor. It shows up on the left of the terminal after a few seconds; click it.</li>
+      <li><b>Start an implement:</b> <code>2_strip_till.bat</code> is the strip-till machine, <code>4_sprayer.bat</code> the sprayer, <code>5_seeder.bat</code> the seeder, <code>6_potato_planter.bat</code> the potato planter, <code>7_relay_block.bat</code> the relay block, <code>8_shaft_speeds.bat</code> the shaft speed monitor, <code>11_template_machine.bat</code> the template machine. It shows up on the left of the terminal after a few seconds; click it.</li>
       <li><b>Start the tractor:</b> <code>3_tractor.bat</code>. This gives you speed and PTO.</li>
     </ol>
 
@@ -143,6 +144,15 @@
       <li><b>ALARM 1–3:</b> the three alarm sounds of the terminal. OK takes you back.</li>
     </ul>
     <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/zongora_en.png" alt="Piano on the terminal" width="630" height="480" loading="lazy"><figcaption>Piano on the terminal</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/zongora_midi_en.png" alt="Christmas tunes on the terminal" width="630" height="480" loading="lazy"><figcaption>Christmas tunes on the terminal</figcaption></figure></div>
+    <h3>Template machine: the start of your own</h3>
+    <p>It is 12 metres wide with four sections, and that is all on purpose: it is the template of <a href="https://github.com/gunicsba/AgIsoImplementBase">AgIsoImplementBase</a>, which your own implement can start from.</p>
+    <ul>
+      <li><b>START and STOP</b> on the terminal: with a speed, the sections open and it counts the area. The window of the machine prints when a section opens or closes.</li>
+      <li><b>Without the tractor:</b> in its window <code>s</code> is the simulated speed, <code>+</code> and <code>-</code> change it. When the tractor starts to move, it switches off and the machine stops. The area is not counted at a simulated speed.</li>
+      <li><b>Lifting:</b> <code>w</code> lifts and lowers it. The sections close when it is lifted.</li>
+      <li><b>If something fails:</b> close the tractor while the machine works. The machine stops after 1.5 seconds, and only another START gets it going.</li>
+    </ul>
+    <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/mintagep.png" alt="The template machine at work" width="630" height="480" loading="lazy"><figcaption>The template machine at work</figcaption></figure></div>
     <h3>Strip-till</h3>
     <ul>
       <li><b>ON/OFF:</b> starts the control, and the pressures of the carriage, the row cleaner and the closer settle at TARGET. Set a target with − and +, or click the number to type it.</li>
@@ -180,6 +190,7 @@
       <tr><td><a href="https://github.com/gunicsba/AgIsoKrumpliulteto">Potato planter</a></td><td>Electric cup belt drive: motor test, calibration, test run. The potato planter of the trial package.</td><td>Cannot plant yet, not tried on a machine</td></tr>
       <tr><td><a href="https://github.com/leompa/ESP32_ISOBUS">Combine shaft speed monitor</a> (leompa)</td><td>Speed of five shafts on the terminal, with alarms. The shaft speed monitor of the trial package.</td><td>Active development</td></tr>
       <tr><td><a href="https://github.com/Arjan-Woltjer/NeptuneGPS_Triton">Neptune Triton</a> (Arjan Woltjer)</td><td>A whole collection: <b>plough</b>, leveling bucket, planter and sprayer control. The plough also works over ISOBUS.</td><td>Active development</td></tr>
+      <tr><td><a href="https://github.com/gunicsba/AgIsoImplementBase">AgIsoImplementBase</a></td><td>A base for your own implement: diagnostics, safe stop, section control and TC are done. The template machine of the trial package.</td><td>Tested on a PC, not yet on a board or a machine</td></tr>
       <tr><td><a href="https://github.com/gunicsba/AgIsoPiano">Piano</a></td><td>For trying the sounds of the terminal. The piano of the trial package.</td><td>Tried with AgIsoVirtualTerminal</td></tr>
       <tr><td><a href="https://github.com/gunicsba/AgIsoObjectPoolCollection">Object pool collection</a></td><td>Screens (<code>.iop</code>) and device descriptions (<code>.ddop</code>) of real implements, for testing. You can send in your own.</td><td>Growing</td></tr>
     </table></div>
@@ -193,6 +204,7 @@
     <p><b>See them on the terminal too:</b> drop the <code>.iop</code> file on <code>9_iop_loader.bat</code> of the package. In its window <code>n</code> and <code>p</code> go through the screens, a number goes to that screen, and <code>q</code> quits (with Enter at the end). It only shows the screens, there is no controller behind them. Do not run it together with the shaft speed monitor, as they use the same identity. There are samples in the <a href="https://github.com/gunicsba/AgIsoObjectPoolCollection">object pool collection</a>.</p>
 
     <h2>Your own implement in the package</h2>
+    <p><b>Just starting?</b> <a href="https://github.com/gunicsba/AgIsoImplementBase">AgIsoImplementBase</a> does what every ISOBUS implement has to do: address claim, diagnostics, device description, section control, stopping when something fails. The machine is left for you: copy the <code>template</code> folder and go through the <code>CHANGE:</code> comments.</p>
     <p>If your controller is built on AgIsoStack++, it can be built as a PC program too and tried without a board. This is what we did with the sprayer and the seeder, without changing their control code. The <a href="https://github.com/gunicsba/gunicsba.github.io/blob/main/ISOBUS/proba_csomag/PROMPT.md">prompt that makes Claude do it</a> (in Hungarian) and the <a href="https://github.com/gunicsba/gunicsba.github.io/tree/main/ISOBUS/proba_csomag">script that puts the package together</a> are public.</p>
     <p><b><a href="https://github.com/gunicsba/gunicsba.github.io/blob/main/ISOBUS/ai/DEMO_EN.md">Publishing your own demo, step by step</a></b>: what the program needs, what to check, and how it can get into this package.</p>
 

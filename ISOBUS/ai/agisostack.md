@@ -2,6 +2,10 @@
 
 Checked against commit `7518c62` (December 2026). Names can change, so look them up in the headers of the version your project uses. More: [documentation](https://isobus-plus-plus.readthedocs.io), and the `examples` folder of the [repository](https://github.com/Open-Agriculture/AgIsoStack-plus-plus).
 
+## New implement
+
+Start from [AgIsoImplementBase](https://github.com/gunicsba/AgIsoImplementBase) instead of an empty project: it does the address claim, diagnostics, device description, section control and safe state. Copy its `template` folder. For a machine that uses it already, `CHANGES.md` there tells how to move to a newer version.
+
 ## Version
 
 - Pin an exact commit in `FetchContent` or `platformio.ini`, never a branch.

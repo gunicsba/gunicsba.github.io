@@ -13,6 +13,7 @@ Implements, more than one can run at the same time:
 6_potato_planter.bat      potato planter (screens in Hungarian only), cannot plant yet: motor test, calibration, test run
 7_relay_block.bat         relay block: 8 relays from the terminal or an AUX-N joystick
 8_shaft_speeds.bat        combine shaft speed monitor by leompa (screens in Spanish)
+11_template_machine.bat   template machine: 12 m, 4 sections, the start of your own implement
 
 For trying the terminal:
 9_iop_loader.bat          looking at screens: drop an .iop file on it; n / p next / previous, q quits. Not together with 8
@@ -26,6 +27,7 @@ Tractor keys: S/s faster/slower, P/p PTO up/down, H/h hitch up/down, 0 stop
 Potato planter keys: m work switch, e jam, a status
 Relay block keys: 1-8 input on/off (locks its relay), h relay expander fault, a status
 Shaft speed monitor commands: rpm 2 0 stops shaft 2, sensor 1 fills the grain tank
+Template machine keys: s simulated speed on/off (without the tractor), + / - faster/slower, w lift/lower, q quit
 
 Show what you made: https://github.com/Open-Agriculture/AgIsoStack-plus-plus/discussions/1035
 

@@ -13,6 +13,7 @@ Munkagepek, egyszerre tobb is mehet:
 6_krumpliulteto.bat       krumpliulteto (magyar kepernyok), ultetni meg nem tud: motorteszt, kalibracio, probafutas
 7_relemodul.bat           relemodul: 8 rele a terminalrol vagy AUX-N joystickrol (angol kepernyok)
 8_fordulatszam.bat        leompa kombajn fordulatszam-figyeloje (spanyol kepernyok)
+11_mintagep.bat           mintagep: 12 m, 4 szakasz, erre epul a sajat munkageped (angol kepernyo)
 
 A terminal kiprobalasahoz:
 9_iop_loader.bat          kepernyok nezegetese: huzz ra egy .iop fajlt; n / p lapoz, q kilep. A 8-assal egyszerre ne menjen
@@ -26,6 +27,7 @@ Traktor gombok: S/s gyorsit/lassit, P/p TLT fel/le, H/h emel/enged, 0 megall
 Krumpliulteto gombok: m munkakapcsolo, e elakadas, a allapot
 Relemodul gombok: 1-8 bemenet be/ki (tiltja a parjat), h relebovito hiba, a allapot
 Fordulatszam-figyelo parancsok: rpm 2 0 megallitja a 2-es tengelyt, sensor 1 megtelt a magtartaly
+Mintagep gombok: s szimulalt sebesseg be/ki (traktor nelkul), + / - gyorsit/lassit, w emel/enged, q kilep
 
 Mutasd meg, mit csinaltal: https://github.com/Open-Agriculture/AgIsoStack-plus-plus/discussions/1035
 

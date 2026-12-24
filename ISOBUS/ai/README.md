@@ -17,6 +17,8 @@ Short guidance files for AI-assisted ISOBUS development.
 
 **Use:** copy `CLAUDE.md` to the root of your project, and `agisostack.md` and `testing.md` to its `docs` folder. Claude Code reads `CLAUDE.md` at every start, and the other two when they are needed.
 
+**Új munkagép / New implement:** [AgIsoImplementBase](https://github.com/gunicsba/AgIsoImplementBase), a `template` mappája a kiindulás / start from its `template` folder.
+
 ## Valódi példák / Real examples
 
 - [Permetező / Sprayer](https://github.com/davidbalogh92/Isobus_Esp_Sprayer/blob/HEAD/CLAUDE.md) (Balogh Dávid, magyar)

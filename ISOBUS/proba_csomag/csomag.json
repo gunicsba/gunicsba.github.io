@@ -48,6 +48,12 @@
       "repo": "https://github.com/gunicsba/AgIsoPiano", "commit": "2265c9e044874b850e3357ac53285b0a91434275",
       "source": ".", "licenses": ["LICENSE"], "files": ["samples/*.mid", "samples/*/*.mid"],
       "cmake": ["-DCMAKE_CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /MP3"]
+    },
+    {
+      "name": "ImplementBase", "hu": "Mintagep", "en": "TemplateMachine", "target": "TemplateMachine", "license": "MIT",
+      "repo": "https://github.com/gunicsba/AgIsoImplementBase", "commit": "47e87c52314e4cb018d96fc6c0decfac5e9e33ce",
+      "source": ".", "licenses": ["LICENSE"],
+      "cmake": ["-DCMAKE_CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /MP3"]
     }
   ]
 }
