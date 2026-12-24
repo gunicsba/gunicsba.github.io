@@ -45,8 +45,8 @@
     },
     {
       "name": "Piano", "hu": "Zongora", "en": "Piano", "target": "Piano", "license": "MIT",
-      "repo": "https://github.com/gunicsba/AgIsoPiano", "commit": "2c6bd2b915a44753759ccde7bc1a71bf7885425d",
-      "source": ".", "licenses": ["LICENSE"],
+      "repo": "https://github.com/gunicsba/AgIsoPiano", "commit": "2265c9e044874b850e3357ac53285b0a91434275",
+      "source": ".", "licenses": ["LICENSE"], "files": ["samples/*.mid", "samples/*/*.mid"],
       "cmake": ["-DCMAKE_CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /MP3"]
     }
   ]

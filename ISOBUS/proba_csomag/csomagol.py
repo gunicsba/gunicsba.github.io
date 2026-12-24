@@ -62,6 +62,11 @@ def pack(language, work, package, built, hub, version):
                "    https://github.com/" + package["hub"]["repo"]]
     for item, (program, source) in zip(package["implements"], built):
         shutil.copy(program, folder / (item[language] + ".exe"))
+        for pattern in item.get("files", []):
+            for path in source.glob(pattern):
+                target = folder / path.relative_to(source)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(path, target)
         for name in item["licenses"]:
             shutil.copy(source / name, licenses / ("%s-%s.txt" % (item[language], pathlib.Path(name).name)))
         sources += ["", "%s.exe, %s" % (item[language], item["license"]),

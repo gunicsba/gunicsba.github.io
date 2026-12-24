@@ -70,7 +70,7 @@
       <tr><td><code>Relemodul.exe</code></td><td>Relémodul, 8 relé és 8 bemenet</td><td><a href="https://github.com/gunicsba/AgIsoRelayBlock/tree/47d184669719890e97ab60c6432588c0e30b6d7b">47d1846</a></td></tr>
       <tr><td><code>Fordulatszam.exe</code></td><td>Kombájn fordulatszám-figyelő (leompa)</td><td><a href="https://github.com/gunicsba/leompa-ESP32_ISOBUS/tree/0fbdba2c441887163377af231f3244e923618ba9">0fbdba2</a></td></tr>
       <tr><td><code>IopLoader.exe</code></td><td>IOP loader, bármilyen képernyőkészlet a terminálra (Marton Miklós)</td><td><a href="https://github.com/Open-Agriculture/AgIsoStack-plus-plus/tree/7518c62923f8c50c0eab045ce35b8e454d04ac15/examples/virtual_terminal/iop_load_tester">7518c62</a></td></tr>
-      <tr><td><code>Zongora.exe</code></td><td>Zongora, a terminál hangjainak próbájához</td><td><a href="https://github.com/gunicsba/AgIsoPiano/tree/2c6bd2b915a44753759ccde7bc1a71bf7885425d">2c6bd2b</a></td></tr>
+      <tr><td><code>Zongora.exe</code></td><td>Zongora, a terminál hangjainak próbájához</td><td><a href="https://github.com/gunicsba/AgIsoPiano/tree/2265c9e044874b850e3357ac53285b0a91434275">2265c9e</a></td></tr>
     </table></div>
 
     <h2>Indítás</h2>
@@ -137,11 +137,12 @@
     <p>A <code>10_zongora.bat</code> a terminál hangparancsait próbálja. A hangot a terminál adja, ezért egyszerre egy hang szól.</p>
     <ul>
       <li><b>Billentyűk:</b> addig szólnak, amíg nyomva tartod őket. OKT + és − az oktáv, HANG + és − a hangerő.</li>
-      <li><b>GRIEG:</b> A hegyi király csarnokában, egyre gyorsabban. <b>E-E-E!</b>: a saját darabunk egyetlen türelmetlen hangra. A STOP leállítja.</li>
-      <li><b>3x BIP, SKÁLA:</b> ismételt sípolás, és mit bír a hangszóró mélytől magasig.</li>
+      <li><b>MIDI:</b> a <code>samples</code> mappa dallamai, érintésre lejátssza őket. Az <code>xmas</code> mappában hat karácsonyi dallam van, mellette A hegyi király csarnokában és a saját E-E-E darabunk. A STOP leállítja.</li>
+      <li><b>Saját dallam:</b> másold a <code>.mid</code> fájlodat a <code>samples</code> mappába, és nyisd meg újra a MIDI ablakot. A legfelső szólamot játssza.</li>
+      <li><b>SKÁLA:</b> mit bír a hangszóró mélytől magasig.</li>
       <li><b>RIASZT 1–3:</b> a terminál három riasztási hangja. Az OK visszavisz.</li>
     </ul>
-    <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/zongora_hu.png" alt="Zongora a terminálon" width="630" height="480" loading="lazy"><figcaption>Zongora a terminálon</figcaption></figure></div>
+    <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/zongora_hu.png" alt="Zongora a terminálon" width="630" height="480" loading="lazy"><figcaption>Zongora a terminálon</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/zongora_midi_hu.png" alt="Karácsonyi dallamok a terminálon" width="630" height="480" loading="lazy"><figcaption>Karácsonyi dallamok a terminálon</figcaption></figure></div>
     <h3>Sávos lazító</h3>
     <ul>
       <li><b>BE/KI:</b> elindul a szabályzás, a kocsi, a sávtisztító és a lezáró nyomása beáll a CÉL értékre. A célt a − és + gombbal állíthatod, vagy a számra kattintva átírhatod.</li>

@@ -69,7 +69,7 @@
       <tr><td><code>RelayBlock.exe</code></td><td>Relay block, 8 relays and 8 inputs</td><td><a href="https://github.com/gunicsba/AgIsoRelayBlock/tree/47d184669719890e97ab60c6432588c0e30b6d7b">47d1846</a></td></tr>
       <tr><td><code>ShaftSpeeds.exe</code></td><td>Combine shaft speed monitor (leompa)</td><td><a href="https://github.com/gunicsba/leompa-ESP32_ISOBUS/tree/0fbdba2c441887163377af231f3244e923618ba9">0fbdba2</a></td></tr>
       <tr><td><code>IopLoader.exe</code></td><td>IOP loader, puts any set of screens on the terminal (Miklos Marton)</td><td><a href="https://github.com/Open-Agriculture/AgIsoStack-plus-plus/tree/7518c62923f8c50c0eab045ce35b8e454d04ac15/examples/virtual_terminal/iop_load_tester">7518c62</a></td></tr>
-      <tr><td><code>Piano.exe</code></td><td>Piano, for trying the sounds of the terminal</td><td><a href="https://github.com/gunicsba/AgIsoPiano/tree/2c6bd2b915a44753759ccde7bc1a71bf7885425d">2c6bd2b</a></td></tr>
+      <tr><td><code>Piano.exe</code></td><td>Piano, for trying the sounds of the terminal</td><td><a href="https://github.com/gunicsba/AgIsoPiano/tree/2265c9e044874b850e3357ac53285b0a91434275">2265c9e</a></td></tr>
     </table></div>
 
     <h2>Starting it</h2>
@@ -137,11 +137,12 @@
     <p><code>10_piano.bat</code> tries the sound commands of the terminal. The terminal makes the sound, so only one note plays at a time.</p>
     <ul>
       <li><b>Keys:</b> they sound as long as you hold them. OCT + and − change the octave, VOL + and − the volume.</li>
-      <li><b>GRIEG:</b> In the Hall of the Mountain King, faster and faster. <b>E-E-E!</b> is our own piece for one impatient note. STOP ends it.</li>
-      <li><b>3x BEEP, SCALE:</b> repeated beeps, and what the speaker can do from low to high.</li>
+      <li><b>MIDI:</b> the tunes of the <code>samples</code> folder, touch one to play it. The <code>xmas</code> folder has six Christmas tunes, next to it are In the Hall of the Mountain King and our own E-E-E. STOP ends them.</li>
+      <li><b>Your own tune:</b> copy your <code>.mid</code> file into the <code>samples</code> folder and open the MIDI window again. It plays the highest voice.</li>
+      <li><b>SCALE:</b> what the speaker can do from low to high.</li>
       <li><b>ALARM 1–3:</b> the three alarm sounds of the terminal. OK takes you back.</li>
     </ul>
-    <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/zongora_en.png" alt="Piano on the terminal" width="630" height="480" loading="lazy"><figcaption>Piano on the terminal</figcaption></figure></div>
+    <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/zongora_en.png" alt="Piano on the terminal" width="630" height="480" loading="lazy"><figcaption>Piano on the terminal</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/zongora_midi_en.png" alt="Christmas tunes on the terminal" width="630" height="480" loading="lazy"><figcaption>Christmas tunes on the terminal</figcaption></figure></div>
     <h3>Strip-till</h3>
     <ul>
       <li><b>ON/OFF:</b> starts the control, and the pressures of the carriage, the row cleaner and the closer settle at TARGET. Set a target with − and +, or click the number to type it.</li>
