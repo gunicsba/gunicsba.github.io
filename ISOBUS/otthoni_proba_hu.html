@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ISOBUS: próbáld ki otthon</title>
   <meta name="description" content="ISOBUS munkagép kipróbálása egy Windowsos gépen, traktor és hardver nélkül." />
+  <meta property="og:title" content="Próbáld ki otthon az ISOBUS-t!">
+  <meta property="og:description" content="Terminál, traktor és munkagép egy windowsos gépen, hardver nélkül. Nyílt forráskódú.">
+  <meta property="og:image" content="https://gunicsba.github.io/ISOBUS/otthoni_proba/karacsony_hu.jpg">
+  <meta property="og:url" content="https://gunicsba.github.io/ISOBUS/otthoni_proba_hu.html">
   <link rel="alternate" hreflang="en" href="/ISOBUS/otthoni_proba_en.html">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -26,7 +30,7 @@
     .pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px} .pics figure{margin:0}
     .tbl{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:15px}
     th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid rgba(148,163,184,.25);vertical-align:top} th{color:var(--muted);font-size:13px}
-      .tbl code { white-space: nowrap; }
+    .tbl code { white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -51,7 +55,7 @@
     <h2>Letöltés</h2>
     <p><a class="btn" href="/ISOBUS/ISOBUS_otthoni_proba.zip">Próbacsomag (ZIP)</a> <a class="btn" href="/AOG/#vt">AgIsoVirtualTerminal</a></p>
     <ul>
-      <li>A terminálból <b>1.8.0-nál újabb</b> kiadás kell. Ha még nincs ilyen, <a href="/ISOBUS/AgISOVirtualTerminal_20261105_AUXN.zip">ezt a teszt buildet</a> használd.</li>
+      <li>A terminálból <b>1.9.0 vagy újabb</b> kiadás kell. A fenti gomb a legfrissebbhez visz.</li>
       <li>A hubhoz <a href="https://www.python.org/downloads/">Python 3.8 vagy újabb</a> kell. Telepítéskor pipáld be az „Add python.exe to PATH” sort.</li>
     </ul>
 
@@ -109,8 +113,12 @@
       <tr><td><a href="https://github.com/gunicsba/AgIsoRelayBlock">Relé doboz</a></td><td>8 relé a terminálról és joystickről</td><td>Asztalon tesztelve</td></tr>
       <tr><td><a href="https://github.com/gunicsba/AgIsoKrumpliulteto">Krumpliültető</a></td><td>Képernyők és tervezési jegyzet</td><td>Firmware még nincs</td></tr>
       <tr><td><a href="https://github.com/leompa/ESP32_ISOBUS">Kombájn fordulatszám-figyelő</a> (leompa)</td><td>4 fordulatszám-érzékelő, UDP</td><td>ISOBUS kijelzés még tervben</td></tr>
+      <tr><td><a href="https://github.com/Arjan-Woltjer/NeptuneGPS_Triton">Neptune Triton</a> (Arjan Woltjer)</td><td>Egész gyűjtemény: <b>eke</b>, földgyalu, ültetőgép és permetező vezérlése. Az eke ISOBUS-on is megy.</td><td>Aktív fejlesztés</td></tr>
     </table></div>
     <p>Még több: <a href="https://github.com/Open-Agriculture/AgIsoStack-plus-plus/discussions/1035">ki mire használja az AgIsoStack++-t</a> (angol). Sujan nyitotta a témát, a sajátodat is beírhatod.</p>
+
+    <p><b>Kormányzáshoz ingyenes RTK korrekció:</b> a <a href="https://docs.centipede.fr/">Centipede</a> nyílt, közösségi bázishálózat, NTRIP-en érhető el. A <a href="https://map.centipede.fr/">térképen</a> nézd meg, van-e bázis a közeledben.</p>
+    <p><b>Ami még hiányzik a fa alól:</b> kombájn hozammérőt szeretnénk ISOBUS-on, baráti áron. Ha van kedved segíteni benne vagy kipróbálni, írj nekünk.</p>
 
     <h2>Saját képernyő</h2>
     <p>A kinézet egy Python fájlban van (<code>tools/make_pool.py</code>). A <code>vt-render</code> CAN busz és terminál nélkül képet készít belőle, az oldal képei is így készültek. A Windowsos változat a <a href="https://github.com/Open-Agriculture/AgIsoVirtualTerminal/releases">terminál kiadásai</a> közt van.</p>
@@ -123,6 +131,12 @@
       <li><b>Nincs Proemion CANlink a listában:</b> régebbi a terminál, lásd a letöltésnél.</li>
       <li><b>Nem jelenik meg a munkagép:</b> nézd meg, elindítottad-e a terminált a Control → Start/Stop menüvel.</li>
       <li><b>Nem indul a teszt:</b> a sebesség legyen 0, a szabályzás kikapcsolva.</li>
+    </ul>
+
+    <h2>Jó tudni</h2>
+    <ul>
+      <li><b>Független projekt.</b> Nyílt forráskódú, közösségi munka. Nem az AEF (Agricultural Industry Electronics Foundation) támogatja vagy hagyta jóvá, és semmilyen kapcsolatunk nincs vele. A termék- és márkanevek a tulajdonosaikéi.</li>
+      <li><b>Claude-dal készült.</b> A mintaprogram és ez az oldal is a Claude segítségével készült. Ha kipróbálnád, <a href="https://claude.ai/referral/YOn6rU44FQ" rel="sponsored noopener">itt az ajánlói linkem</a>: ha ezen át fizetsz elő, jutalmat kaphatok. A próbahelyek száma véges.</li>
     </ul>
 
     <footer class="foot"><div class="links"><a href="/ISOBUS/">← ISOBUS</a></div></footer>

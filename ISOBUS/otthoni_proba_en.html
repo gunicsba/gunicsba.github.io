@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ISOBUS: try it at home</title>
   <meta name="description" content="Try an ISOBUS implement on a Windows PC, without a tractor or hardware." />
+  <meta property="og:title" content="Try ISOBUS at home">
+  <meta property="og:description" content="A terminal, a tractor and an implement on one Windows PC, no hardware needed. Open source.">
+  <meta property="og:url" content="https://gunicsba.github.io/ISOBUS/otthoni_proba_en.html">
   <link rel="alternate" hreflang="hu" href="/ISOBUS/otthoni_proba_hu.html">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -26,7 +29,7 @@
     .pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px} .pics figure{margin:0}
     .tbl{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:15px}
     th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid rgba(148,163,184,.25);vertical-align:top} th{color:var(--muted);font-size:13px}
-      .tbl code { white-space: nowrap; }
+    .tbl code { white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -51,7 +54,7 @@
     <h2>Download</h2>
     <p><a class="btn" href="/ISOBUS/ISOBUS_otthoni_proba.zip">Trial package (ZIP)</a> <a class="btn" href="/AOG/#vt">AgIsoVirtualTerminal</a></p>
     <ul>
-      <li>You need a terminal release <b>newer than 1.8.0</b>. If there is none yet, use <a href="/ISOBUS/AgISOVirtualTerminal_20261105_AUXN.zip">this test build</a>.</li>
+      <li>You need terminal release <b>1.9.0 or newer</b>. The button above takes you to the latest one.</li>
       <li>The hub needs <a href="https://www.python.org/downloads/">Python 3.8 or newer</a>. Tick "Add python.exe to PATH" when you install it.</li>
     </ul>
 
@@ -109,8 +112,11 @@
       <tr><td><a href="https://github.com/gunicsba/AgIsoRelayBlock">Relay box</a></td><td>8 relays from the terminal and a joystick</td><td>Tested on the bench</td></tr>
       <tr><td><a href="https://github.com/gunicsba/AgIsoKrumpliulteto">Potato planter</a></td><td>Screens and design notes (Hungarian)</td><td>No firmware yet</td></tr>
       <tr><td><a href="https://github.com/leompa/ESP32_ISOBUS">Combine shaft speed monitor</a> (leompa)</td><td>4 speed sensors, UDP</td><td>ISOBUS display still planned</td></tr>
+      <tr><td><a href="https://github.com/Arjan-Woltjer/NeptuneGPS_Triton">Neptune Triton</a> (Arjan Woltjer)</td><td>A whole collection: <b>plough</b>, leveling bucket, planter and sprayer control. The plough also works over ISOBUS.</td><td>Active development</td></tr>
     </table></div>
     <p>More: <a href="https://github.com/Open-Agriculture/AgIsoStack-plus-plus/discussions/1035">what others build with AgIsoStack++</a>. Sujan started the thread, and you can add your own project.</p>
+    <p><b>Free RTK corrections for steering:</b> <a href="https://docs.centipede.fr/">Centipede</a> is an open community network of base stations, available over NTRIP. Check the <a href="https://map.centipede.fr/">map</a> for a base near you.</p>
+    <p><b>Still missing:</b> we would like to make an affordable ISOBUS yield monitor for combines. If you want to help or test it, write to us.</p>
 
     <h2>Your own screens</h2>
     <p>The screens are defined in one Python file (<code>tools/make_pool.py</code>). <code>vt-render</code> turns it into pictures without a CAN bus or a terminal; the pictures on this page were made with it. The Windows version is among the <a href="https://github.com/Open-Agriculture/AgIsoVirtualTerminal/releases">terminal's releases</a>.</p>
@@ -123,6 +129,12 @@
       <li><b>No Proemion CANlink in the list:</b> the terminal is an older one, see Download.</li>
       <li><b>The implement does not show up:</b> check that you started the terminal with Control → Start/Stop.</li>
       <li><b>The test does not start:</b> speed must be 0 and the control off.</li>
+    </ul>
+
+    <h2>Good to know</h2>
+    <ul>
+      <li><b>Independent project.</b> This is open source community work. It is not sponsored or endorsed by the AEF (Agricultural Industry Electronics Foundation), and we have no connection with it. Product and brand names belong to their owners.</li>
+      <li><b>Made with Claude.</b> Claude helped to make the example program and this page. If you want to try it, <a href="https://claude.ai/referral/YOn6rU44FQ" rel="sponsored noopener">here is my referral link</a>: I may get a reward if you subscribe through it. The number of trial places is limited.</li>
     </ul>
 
     <footer class="foot"><div class="links"><a href="/ISOBUS/">← ISOBUS</a></div></footer>
