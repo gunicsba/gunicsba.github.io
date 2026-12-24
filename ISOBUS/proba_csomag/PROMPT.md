@@ -40,3 +40,4 @@ A [`csomag.json`](csomag.json) sorolja fel a munkagépeket: melyik repó, melyik
 
 - **Új verzió:** írd át a commitot a `csomag.json`-ban.
 - **Új munkagép:** új bejegyzés a `csomag.json`-ban, egy bat fájl a [`files`](files) mappában, és egy sor az `OLVASS_EL.txt`-ben meg a `README.txt`-ben.
+- **Feltöltés után:** írd át a dátumot és a verziókat a két weboldal letöltés részében (`otthoni_proba_hu.html`, `otthoni_proba_en.html`).
