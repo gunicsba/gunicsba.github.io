@@ -9,7 +9,7 @@
   <meta property="og:description" content="Terminál, traktor és munkagép egy windowsos gépen, hardver nélkül. Nyílt forráskódú.">
   <meta property="og:image" content="https://gunicsba.github.io/ISOBUS/otthoni_proba/karacsony_hu.jpg">
   <meta property="og:url" content="https://gunicsba.github.io/ISOBUS/otthoni_proba_hu.html">
-  <link rel="alternate" hreflang="en" href="/ISOBUS/otthoni_proba_en.html">
+  <link rel="alternate" hreflang="en" href="/ISOBUS/try_at_home.html">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
@@ -38,7 +38,7 @@
     <header>
       <a class="logo" href="/" aria-label="gunicsba.github.io" style="text-decoration:none;color:#fff">AOG</a>
       <h1 class="title">ISOBUS: próbáld ki otthon</h1>
-      <div class="lang"><a href="/ISOBUS/otthoni_proba_en.html" lang="en">English</a></div>
+      <div class="lang"><a href="/ISOBUS/try_at_home.html" lang="en">English</a></div>
     </header>
 
     <p class="lead">Traktor, munkagép és vezérlőpanel nélkül is megnézheted, hogyan működik egy ISOBUS munkagép. Egy Windowsos gép kell hozzá, minden más program.</p>
@@ -47,17 +47,17 @@
     <ul>
       <li><b>Hub:</b> a közös „CAN busz”, erre csatlakozik a többi.</li>
       <li><b>Terminál:</b> az AgIsoVirtualTerminal, a traktor kijelzője helyett.</li>
-      <li><b>Virtuális munkagépek:</b> sávos lazító, permetező és vetőgép. Mindegyik a gép valódi vezérlőprogramja, szimulált gépen. Egyszerre több is mehet.</li>
+      <li><b>Virtuális munkagépek:</b> sávos lazító, permetező, vetőgép, krumpliültető, relémodul és kombájn fordulatszám-figyelő. Mindegyik a valódi vezérlőprogram, szimulált gépen. Egyszerre több is mehet.</li>
       <li><b>Virtuális traktor:</b> sebességet, TLT fordulatot és függesztés-állást küld.</li>
     </ul>
-    <figure><img src="/ISOBUS/otthoni_proba/harom_munkagep.png" alt="A három munkagép egyszerre a terminálon, elöl a permetező" width="788" height="513" loading="lazy"><figcaption>A három munkagép egyszerre a terminálon, elöl a permetező</figcaption></figure>
+    <figure><img src="/ISOBUS/otthoni_proba/harom_munkagep.png" alt="A három munkagép egyszerre a terminálon, elöl a permetező" width="788" height="513" loading="lazy"><figcaption>Három munkagép egyszerre a terminálon, elöl a permetező</figcaption></figure>
 
     <h2>Letöltés</h2>
     <p><a class="btn" href="/ISOBUS/ISOBUS_otthoni_proba.zip">Próbacsomag (ZIP)</a> <a class="btn" href="/AOG/#vt">AgIsoVirtualTerminal</a></p>
     <ul>
       <li>A terminálból <b>1.9.0 vagy újabb</b> kiadás kell. A fenti gomb a legfrissebbhez visz.</li>
       <li>Mást nem kell telepíteni. Python sem kell már hozzá.</li>
-      <li>A programok forráskódja: <a href="https://github.com/gunicsba/can-tcp-hub">hub</a>, <a href="https://github.com/gunicsba/AgIsoStripTill">sávos lazító és traktor</a>, <a href="https://github.com/davidbalogh92/Isobus_Esp_Sprayer">permetező</a>, <a href="https://github.com/davidbalogh92/Isobus_ESP_seeder_V2">vetőgép</a>. A két utóbbi Balogh Dávid munkája, GPL v3 licenccel.</li>
+      <li>A programok forráskódja: <a href="https://github.com/gunicsba/can-tcp-hub">hub</a>, <a href="https://github.com/gunicsba/AgIsoStripTill">sávos lazító és traktor</a>, <a href="https://github.com/davidbalogh92/Isobus_Esp_Sprayer">permetező</a>, <a href="https://github.com/davidbalogh92/Isobus_ESP_seeder_V2">vetőgép</a>. Az utóbbi kettő Balogh Dávid munkája, GPL v3 licenccel. A <a href="https://github.com/gunicsba/AgIsoKrumpliulteto">krumpliültető</a>, a <a href="https://github.com/gunicsba/AgIsoRelayBlock">relémodul</a> és a <a href="https://github.com/leompa/ESP32_ISOBUS">fordulatszám-figyelő</a> (leompa munkája) forrása is nyilvános.</li>
     </ul>
     <p><b>A ZIP tartalma, 2026. december 24-i összeállítás:</b></p>
     <div class="tbl"><table>
@@ -66,6 +66,11 @@
       <tr><td><code>StripTill.exe</code></td><td>Sávos lazító és virtuális traktor</td><td><a href="https://github.com/gunicsba/AgIsoStripTill/tree/f0aaff3c50448730497bba4e297a7993e57ba0c6">f0aaff3</a></td></tr>
       <tr><td><code>Permetezo.exe</code></td><td>Permetező (Balogh Dávid)</td><td><a href="https://github.com/gunicsba/Isobus_Esp_Sprayer/tree/d9501438e64e662cfc07b78d52bb0bb460dcd45b">0.8.4</a></td></tr>
       <tr><td><code>Vetogep.exe</code></td><td>Vetőgép (Balogh Dávid)</td><td><a href="https://github.com/gunicsba/Isobus_ESP_seeder_V2/tree/e095edde46d2fea63e29561f1265b0ed4c214e62">2.7.0</a></td></tr>
+      <tr><td><code>Krumpliulteto.exe</code></td><td>Krumpliültető, készülő projekt</td><td><a href="https://github.com/gunicsba/AgIsoKrumpliulteto/tree/8b47e5c81ed3dff16c2e224eda7200c79635ffb5">0.1.1</a></td></tr>
+      <tr><td><code>Relemodul.exe</code></td><td>Relémodul, 8 relé és 8 bemenet</td><td><a href="https://github.com/gunicsba/AgIsoRelayBlock/tree/47d184669719890e97ab60c6432588c0e30b6d7b">47d1846</a></td></tr>
+      <tr><td><code>Fordulatszam.exe</code></td><td>Kombájn fordulatszám-figyelő (leompa)</td><td><a href="https://github.com/gunicsba/leompa-ESP32_ISOBUS/tree/0fbdba2c441887163377af231f3244e923618ba9">0fbdba2</a></td></tr>
+      <tr><td><code>IopLoader.exe</code></td><td>IOP loader, bármilyen képernyőkészlet a terminálra (Marton Miklós)</td><td><a href="https://github.com/Open-Agriculture/AgIsoStack-plus-plus/tree/7518c62923f8c50c0eab045ce35b8e454d04ac15/examples/virtual_terminal/iop_load_tester">7518c62</a></td></tr>
+      <tr><td><code>Zongora.exe</code></td><td>Zongora, a terminál hangjainak próbájához</td><td><a href="https://github.com/gunicsba/AgIsoPiano/tree/2c6bd2b915a44753759ccde7bc1a71bf7885425d">2c6bd2b</a></td></tr>
     </table></div>
 
     <h2>Indítás</h2>
@@ -73,11 +78,11 @@
       <li><b>Csomagold ki a ZIP-et</b> egy mappába. Ha a Windows figyelmeztet a programra: További információ → Futtatás mindenképp.</li>
       <li><b>Indítsd el a hubot:</b> <code>1_hub.bat</code>. Az ablak maradjon nyitva. A böngészőben megnyíló oldalon (<code>http://127.0.0.1:30080</code>) látod, ki van a buszon. Ha a tűzfal kérdez, magánhálózatra elég engedélyezni.</li>
       <li><b>Állítsd be a terminált:</b> Configure → Configure CAN Hardware, a driver legyen <b>Proemion CANlink</b>, a cím <code>127.0.0.1:30000</code>. Utána Control → Start/Stop.</li>
-      <li><b>Indíts el egy munkagépet:</b> <code>2_munkagep_HU.bat</code> a sávos lazító, <code>4_permetezo_sprayer.bat</code> a permetező, <code>5_vetogep_seeder.bat</code> a vetőgép. Pár másodperc múlva megjelenik a terminál bal oldalán, kattints rá.</li>
-      <li><b>Indítsd el a traktort:</b> <code>3_traktor_tractor.bat</code>. Ettől lesz sebesség és TLT fordulat.</li>
+      <li><b>Indíts el egy munkagépet:</b> <code>2_savos_lazito.bat</code> a sávos lazító, <code>4_permetezo.bat</code> a permetező, <code>5_vetogep.bat</code> a vetőgép, <code>6_krumpliulteto.bat</code> a krumpliültető, <code>7_relemodul.bat</code> a relémodul, <code>8_fordulatszam.bat</code> a fordulatszám-figyelő. Pár másodperc múlva megjelenik a terminál bal oldalán, kattints rá.</li>
+      <li><b>Indítsd el a traktort:</b> <code>3_traktor.bat</code>. Ettől lesz sebesség és TLT fordulat.</li>
     </ol>
 
-    <p>A hubon minden port ugyanaz a busz, egy porton több program is lehet. Így osztottuk ki: <code>30000</code> terminál, <code>30001</code> TC, <code>30002</code> sávos lazító, <code>30003</code> traktor, <code>30004</code> permetező és vetőgép.</p>
+    <p>A hubon minden port ugyanaz a busz, egy porton több program is lehet. Így osztottuk ki: <code>30000</code> terminál, <code>30001</code> TC, <code>30002</code> sávos lazító, <code>30003</code> traktor, <code>30004</code> a többi munkagép.</p>
 
     <h2>Mit próbálj ki?</h2>
     <p>A traktor ablakában egy-egy gombot nyomj, Enter nem kell. Minden nyomás kicsit más lépés, a kis- és nagybetű számít:</p>
@@ -102,6 +107,41 @@
     </ul>
     <p>A permetező és a vetőgép a beállításait nem menti, minden indítás az alapértékekkel kezdődik.</p>
     <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/permetezo.png" alt="Permetező munka közben" width="686" height="513" loading="lazy"><figcaption>Permetező munka közben</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/vetogep_hu.png" alt="Vetőgép munka közben" width="686" height="513" loading="lazy"><figcaption>Vetőgép munka közben</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/hu_1000.png" alt="Sávos lazító munka közben" width="630" height="480" loading="lazy"><figcaption>Sávos lazító munka közben</figcaption></figure></div>
+    <h3>Krumpliültető</h3>
+    <p>Ültetni még nem tud, de a motorja már forgatható. A beállításoknál a Szerviz képernyőről érhető el mind a három, és a munkakapcsolónak FENT kell lennie a próbafutáshoz:</p>
+    <ul>
+      <li><b>Próbafutás:</b> add meg a cél sebességet és a tőtávot, START, és a csészesor beáll a hozzá tartozó fordulatra. Traktor sem kell hozzá.</li>
+      <li><b>Kalibráció:</b> az impulzus/csésze mérése, 10–100 csészén.</li>
+      <li><b>Motorteszt:</b> a motor addig forog, amíg a FORGAT gombot nyomva tartod.</li>
+    </ul>
+    <p>A krumpliültető ablakában <code>m</code> a munkakapcsoló, <code>e</code> az elakadás: próbafutás közben riaszt. Az <code>a</code> kiírja az állapotot. A beállításait nem menti.</p>
+    <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/krumpli_probafutas.png" alt="Krumpliültető, próbafutás" width="630" height="480" loading="lazy"><figcaption>Krumpliültető, próbafutás</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/krumpli_kalibracio.png" alt="Krumpliültető, kalibráció" width="630" height="480" loading="lazy"><figcaption>Krumpliültető, kalibráció</figcaption></figure></div>
+    <h3>Relémodul</h3>
+    <ul>
+      <li><b>Relék:</b> az R1–R8 gomb kapcsolja őket, a négyzet mutatja az állapotot. A <code>&gt;&gt;</code> oldalon lévő gombok csak addig kapcsolnak, amíg nyomva tartod őket.</li>
+      <li><b>Joystick:</b> a relék AUX-N funkciók is, a terminálon joystickgombra rendelhetők. Joystick nincs a csomagban.</li>
+      <li><b>Bemenetek:</b> a relémodul ablakában az <code>1</code>–<code>8</code> gomb kapcsolja őket, mint egy végálláskapcsoló. Az aktív bemenet lekapcsolja és letiltja az azonos számú relét, a neve mellett <code>!</code> jelenik meg.</li>
+    </ul>
+    <p>Az ablakában <code>h</code> a relébővítő hibája, <code>a</code> kiírja az állapotot. A képernyői angolok.</p>
+    <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/relemodul.png" alt="Relémodul, az R3 letiltva" width="630" height="480" loading="lazy"><figcaption>Relémodul, az R3 letiltva</figcaption></figure></div>
+    <h3>Kombájn fordulatszám-figyelő</h3>
+    <p>Leompa projektje: öt tengely fordulatát mutatja, és szól, ha valamelyik megáll, vagy ha megtelt a magtartály. A képernyői spanyolok. Az ablakába parancsot írhatsz, Enterrel a végén:</p>
+    <div class="tbl"><table>
+      <tr><th>Parancs</th><th>Mi történik</th></tr>
+      <tr><td><code>rpm 2 0</code></td><td>Megáll a 2-es tengely, pár másodperc múlva riaszt</td></tr>
+      <tr><td><code>rpm 2 280</code></td><td>Újra forog</td></tr>
+      <tr><td><code>sensor 1</code></td><td>Megtelt a magtartály</td></tr>
+    </table></div>
+    <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/fordulatszam_riasztas.png" alt="Riasztás: valamelyik tengely nem forog" width="630" height="480" loading="lazy"><figcaption>Riasztás: valamelyik tengely nem forog</figcaption></figure></div>
+    <h3>Zongora: a terminál hangjai</h3>
+    <p>A <code>10_zongora.bat</code> a terminál hangparancsait próbálja. A hangot a terminál adja, ezért egyszerre egy hang szól.</p>
+    <ul>
+      <li><b>Billentyűk:</b> addig szólnak, amíg nyomva tartod őket. OKT + és − az oktáv, HANG + és − a hangerő.</li>
+      <li><b>GRIEG:</b> A hegyi király csarnokában, egyre gyorsabban. <b>E-E-E!</b>: a saját darabunk egyetlen türelmetlen hangra. A STOP leállítja.</li>
+      <li><b>3x BIP, SKÁLA:</b> ismételt sípolás, és mit bír a hangszóró mélytől magasig.</li>
+      <li><b>RIASZT 1–3:</b> a terminál három riasztási hangja. Az OK visszavisz.</li>
+    </ul>
+    <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/zongora_hu.png" alt="Zongora a terminálon" width="630" height="480" loading="lazy"><figcaption>Zongora a terminálon</figcaption></figure></div>
     <h3>Sávos lazító</h3>
     <ul>
       <li><b>BE/KI:</b> elindul a szabályzás, a kocsi, a sávtisztító és a lezáró nyomása beáll a CÉL értékre. A célt a − és + gombbal állíthatod, vagy a számra kattintva átírhatod.</li>
@@ -121,7 +161,7 @@
     <div class="pics" style="margin-top:18px"><figure><img src="/ISOBUS/otthoni_proba/hu_1001.png" alt="Bemenet kalibráció" width="630" height="480" loading="lazy"><figcaption>Bemenet kalibráció</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/hu_1003.png" alt="Teszt" width="630" height="480" loading="lazy"><figcaption>Teszt</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/hu_1100.png" alt="Alacsony betáp nyomás" width="630" height="480" loading="lazy"><figcaption>Alacsony betáp nyomás</figcaption></figure></div>
 
     <h2>A következő lépés: valódi panel</h2>
-    <p>Mindhárom vezérlő az ESP32S3 RCv1.7 panelre is lefordul, és InCab kábellel a fülkében lévő csatlakozóra köthető. Így a traktor saját kijelzőjén nézheted meg, felismeri-e.</p>
+    <p>A négy munkagép vezérlője az ESP32S3 RCv1.7 panelre is lefordul, és InCab kábellel a fülkében lévő csatlakozóra köthető. A relémodul a Waveshare ESP32-S3-ETH-8DI-8RO-C panelre készült, a fordulatszám-figyelő egyszerű ESP32-re. Így a traktor saját kijelzőjén nézheted meg, felismeri-e.</p>
     <ul>
       <li><a href="https://claude.ai/artifact/KNkvet8QCzuHFW9gzfkVGT">A panel lábkiosztása</a> (angol)</li>
       <li><a href="https://github.com/gunicsba/AgIsoStripTill">A sávos lazító forráskódja és a panel firmware-e</a></li>
@@ -135,12 +175,14 @@
       <tr><td><a href="https://github.com/davidbalogh92/Isobus_Esp_Sprayer">Permetező</a> (Balogh Dávid)</td><td>Szakaszolás, szabályzás, TC, RCv1.7 panelre. A próbacsomag permetezője.</td><td>Asztalon tesztelve</td></tr>
       <tr><td><a href="https://github.com/davidbalogh92/Isobus_ESP_seeder_V2">Vetőgép</a> (Balogh Dávid)</td><td>Adagolók, leforgatás, TC. A próbacsomag vetőgépe.</td><td>Letölthető firmware</td></tr>
       <tr><td><a href="https://github.com/gunicsba/AgIsoExamples/tree/main/esp32/seeder">Vetőgép példa</a></td><td>Egyszerű minta 8 relével és 8 bemenettel</td><td>John Deere terminálon kipróbálva</td></tr>
-      <tr><td><a href="https://github.com/gunicsba/AgIsoRelayBlock">Relé doboz</a></td><td>8 relé a terminálról és joystickről</td><td>Asztalon tesztelve</td></tr>
-      <tr><td><a href="https://github.com/gunicsba/AgIsoKrumpliulteto">Krumpliültető</a></td><td>Képernyők és tervezési jegyzet</td><td>Firmware még nincs</td></tr>
-      <tr><td><a href="https://github.com/leompa/ESP32_ISOBUS">Kombájn fordulatszám-figyelő</a> (leompa)</td><td>4 fordulatszám-érzékelő, UDP</td><td>ISOBUS kijelzés még tervben</td></tr>
+      <tr><td><a href="https://github.com/gunicsba/AgIsoRelayBlock">Relé doboz</a></td><td>8 relé a terminálról és joystickről. A próbacsomag relémodulja.</td><td>Asztalon tesztelve</td></tr>
+      <tr><td><a href="https://github.com/gunicsba/AgIsoKrumpliulteto">Krumpliültető</a></td><td>Villanymotoros adagoló: motorteszt, kalibráció, próbafutás. A próbacsomag krumpliültetője.</td><td>Ültetni még nem tud, gépen nem próbáltuk</td></tr>
+      <tr><td><a href="https://github.com/leompa/ESP32_ISOBUS">Kombájn fordulatszám-figyelő</a> (leompa)</td><td>Öt tengely fordulata a terminálon, riasztással. A próbacsomag fordulatszám-figyelője.</td><td>Aktív fejlesztés</td></tr>
       <tr><td><a href="https://github.com/Arjan-Woltjer/NeptuneGPS_Triton">Neptune Triton</a> (Arjan Woltjer)</td><td>Egész gyűjtemény: <b>eke</b>, földgyalu, ültetőgép és permetező vezérlése. Az eke ISOBUS-on is megy.</td><td>Aktív fejlesztés</td></tr>
+      <tr><td><a href="https://github.com/gunicsba/AgIsoPiano">Zongora</a></td><td>A terminál hangjainak próbájához. A próbacsomag zongorája.</td><td>Az AgIsoVirtualTerminallal kipróbálva</td></tr>
+      <tr><td><a href="https://github.com/gunicsba/AgIsoObjectPoolCollection">Object pool gyűjtemény</a></td><td>Valódi munkagépek képernyői (<code>.iop</code>) és eszközleírásai (<code>.ddop</code>), teszteléshez. A sajátodat is beküldheted.</td><td>Bővül</td></tr>
     </table></div>
-    <p>Még több: <a href="https://github.com/Open-Agriculture/AgIsoStack-plus-plus/discussions/1035">ki mire használja az AgIsoStack++-t</a> (angol). Sujan nyitotta a témát, a sajátodat is beírhatod.</p>
+    <p>Még több: <a href="https://github.com/Open-Agriculture/AgIsoStack-plus-plus/discussions/1035">ki mire használja az AgIsoStack++-t</a> (angol).</p>
 
     <p><b>Kormányzáshoz ingyenes RTK korrekció:</b> a <a href="https://docs.centipede.fr/">Centipede</a> nyílt, közösségi bázishálózat, NTRIP-en érhető el. A <a href="https://map.centipede.fr/">térképen</a> nézd meg, van-e bázis a közeledben.</p>
     <p><b>Ami még hiányzik a fa alól:</b> kombájn hozammérőt szeretnénk ISOBUS-on, baráti áron. Ha van kedved segíteni benne vagy kipróbálni, írj nekünk.</p>
@@ -148,8 +190,14 @@
     <h2>Saját képernyő</h2>
     <p>A kinézet egy Python fájlban van (<code>tools/make_pool.py</code>). A <code>vt-render</code> CAN busz és terminál nélkül képet készít belőle, az oldal képeinek egy része is így készült. A Windowsos változat a <a href="https://github.com/Open-Agriculture/AgIsoVirtualTerminal/releases">terminál kiadásai</a> közt van.</p>
 
+    <p><b>A terminálon is megnézheted:</b> húzd az <code>.iop</code> fájlt a csomag <code>9_iop_loader.bat</code> fájljára. Az ablakában <code>n</code> és <code>p</code> lapoz a képernyők között, egy szám az adott képernyőre ugrik, <code>q</code> kilép (Enterrel a végén). Csak a képernyőket mutatja, vezérlő nincs mögötte. A fordulatszám-figyelővel ne indítsd egyszerre, mert ugyanazt az azonosítót használják. Mintákat az <a href="https://github.com/gunicsba/AgIsoObjectPoolCollection">object pool gyűjteményben</a> találsz.</p>
+
     <h2>Saját munkagép a csomagba</h2>
     <p>Ha a vezérlőd AgIsoStack++-ra épül, PC-s programként is lefordítható, és panel nélkül kipróbálható. A permetezőnél és a vetőgépnél is ezt csináltuk, a vezérlőkód változtatása nélkül. A <a href="https://github.com/gunicsba/gunicsba.github.io/blob/main/ISOBUS/proba_csomag/PROMPT.md">prompt, amivel a Claude elkészíti</a>, és a <a href="https://github.com/gunicsba/gunicsba.github.io/tree/main/ISOBUS/proba_csomag">csomag összerakó scriptje</a> is nyilvános.</p>
+    <p><b><a href="https://github.com/gunicsba/gunicsba.github.io/blob/main/ISOBUS/ai/DEMO_HU.md">Saját demó közzététele, lépésről lépésre</a></b>: mit kell tudnia a programnak, mit ellenőrizz, és hogyan kerülhet be ebbe a csomagba.</p>
+
+    <h2>Mutasd meg, mit csináltál!</h2>
+    <p>Az AgIsoStack++ GitHub-oldalán van egy téma, ahol bárki <a href="https://github.com/Open-Agriculture/AgIsoStack-plus-plus/discussions/1035">megmutathatja a saját projektjét</a>. Elég pár mondat angolul, egy kép és egy link. Félkész munkával is érdemes.</p>
 
     <h2>Ha nem megy</h2>
     <ul>
@@ -166,6 +214,9 @@
       <li><b>Független projekt.</b> Nyílt forráskódú, közösségi munka. Nem az AEF (Agricultural Industry Electronics Foundation) támogatja vagy hagyta jóvá, és semmilyen kapcsolatunk nincs vele. A termék- és márkanevek a tulajdonosaikéi.</li>
       <li><b>Claude-dal készült.</b> A mintaprogram és ez az oldal is a Claude segítségével készült. Ha kipróbálnád, <a href="https://claude.ai/referral/YOn6rU44FQ" rel="sponsored noopener">itt az ajánlói linkem</a>: ha ezen át fizetsz elő, jutalmat kaphatok. A próbahelyek száma véges.</li>
     </ul>
+
+    <h2>Claude-dal fejlesztenél?</h2>
+    <p>Összeszedtük azokat a leírásokat, amelyeket a Claude-nak érdemes odaadni egy ISOBUS projekthez: <a href="https://github.com/gunicsba/gunicsba.github.io/blob/main/ISOBUS/ai/CLAUDE.md">CLAUDE.md sablon</a>, <a href="https://github.com/gunicsba/gunicsba.github.io/blob/main/ISOBUS/ai/agisostack.md">AgIsoStack++ tudnivalók</a>, <a href="https://github.com/gunicsba/gunicsba.github.io/blob/main/ISOBUS/ai/testing.md">tesztelés hardver nélkül</a> (angolul). <a href="https://github.com/gunicsba/gunicsba.github.io/blob/main/ISOBUS/ai/README.md">Az összes fájl és valódi példák</a>.</p>
 
     <footer class="foot"><div class="links"><a href="/ISOBUS/">← ISOBUS</a></div></footer>
   </div>

@@ -36,8 +36,8 @@ A végén írd le röviden, mi változott, mit próbáltál ki ténylegesen, és
 
 ## A próbacsomag összerakása
 
-A [`csomag.json`](csomag.json) sorolja fel a munkagépeket: melyik repó, melyik commit, melyik program. A `python csomagol.py` mindegyiket lefordítja a saját repójából, letölti a hub legfrissebb kiadását, és elkészíti a ZIP-et.
+A [`csomag.json`](csomag.json) sorolja fel a munkagépeket: melyik repó, melyik commit, melyik program. A `python csomagol.py` mindegyiket lefordítja a saját repójából, letölti a hub legfrissebb kiadását, és elkészíti a magyar és az angol ZIP-et.
 
 - **Új verzió:** írd át a commitot a `csomag.json`-ban.
-- **Új munkagép:** új bejegyzés a `csomag.json`-ban, egy bat fájl a [`files`](files) mappában, és egy sor az `OLVASS_EL.txt`-ben meg a `README.txt`-ben.
-- **Feltöltés után:** írd át a dátumot és a verziókat a két weboldal letöltés részében (`otthoni_proba_hu.html`, `otthoni_proba_en.html`).
+- **Új munkagép:** új bejegyzés a `csomag.json`-ban, egy-egy bat fájl a [`files/hu`](files/hu) és a [`files/en`](files/en) mappában, és egy sor az `OLVASS_EL.txt`-ben meg a `README.txt`-ben.
+- **Feltöltés után:** írd át a dátumot és a verziókat a két weboldal letöltés részében (`otthoni_proba_hu.html`, `try_at_home.html`).

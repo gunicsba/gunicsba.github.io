@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Puts ISOBUS_otthoni_proba.zip together: python csomagol.py
+"""Puts ISOBUS_otthoni_proba.zip and ISOBUS_try_at_home.zip together: python csomagol.py
 
 Builds every implement in csomag.json from its own repository at the commit given there, and takes the hub from its
-latest release. A new version is a new commit in csomag.json, a new implement is a new entry and a bat file in files.
+latest release. A new version is a new commit in csomag.json, a new implement is a new entry and a bat file in files/hu and files/en.
 Needs Windows, Visual Studio with C++, CMake, git, Python and the gh program.
 """
 import argparse
@@ -14,7 +14,7 @@ import subprocess
 import zipfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-NAME = "ISOBUS_otthoni_proba"
+NAMES = {"hu": "ISOBUS_otthoni_proba", "en": "ISOBUS_try_at_home"}
 
 
 def run(log, *command):
@@ -34,7 +34,7 @@ def build(item, work, extra):
     run(log, "cmake", "-S", source / item["source"], "-B", folder, "-Wno-dev", *item["cmake"], *extra)
     run(log, "cmake", "--build", folder, "--config", "Release", "--target", item["target"])
     print("Built", item["name"], flush=True)
-    return folder / "Release" / (item["target"] + ".exe"), source
+    return next(folder.rglob("Release/%s.exe" % item["target"])), source
 
 
 def download_hub(hub, folder):
@@ -46,6 +46,36 @@ def download_hub(hub, folder):
         content.extractall(folder)
     print("Hub:", archive.name)
     return next(folder.rglob("can-tcp-hub.exe")).parent, archive.stem
+
+
+def pack(language, work, package, built, hub, version):
+    folder = work / NAMES[language]
+    shutil.rmtree(folder, ignore_errors=True)
+    shutil.copytree(HERE / "files" / language, folder)
+    licenses = folder / "licenses"
+    licenses.mkdir()
+    shutil.copy(hub / "can-tcp-hub.exe", folder)
+    for name in ("LICENSE", "THIRD_PARTY"):
+        shutil.copy(next(hub.glob(name + "*")), licenses / ("can-tcp-hub-%s.txt" % name))
+    shutil.copy(HERE / "AgIsoStack-LICENSE.txt", licenses)
+    sources = ["The source code of the programs in this package", "", "can-tcp-hub.exe, WTFPL, %s" % version,
+               "    https://github.com/" + package["hub"]["repo"]]
+    for item, (program, source) in zip(package["implements"], built):
+        shutil.copy(program, folder / (item[language] + ".exe"))
+        for name in item["licenses"]:
+            shutil.copy(source / name, licenses / ("%s-%s.txt" % (item[language], pathlib.Path(name).name)))
+        sources += ["", "%s.exe, %s" % (item[language], item["license"]),
+                    "    %s/tree/%s" % (item["repo"], item["commit"])]
+    sources += ["", "AgIsoStack++, MIT, is in all the implements", "    https://github.com/Open-Agriculture/AgIsoStack-plus-plus",
+                "", "The programs come with no warranty, see the licenses folder.",
+                "How the package was made: https://github.com/gunicsba/gunicsba.github.io/tree/main/ISOBUS/proba_csomag"]
+    (folder / "SOURCES.txt").write_text("\n".join(sources) + "\n", encoding="utf-8-sig", newline="\r\n")
+
+    archive = work / (NAMES[language] + ".zip")
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as target:
+        for path in sorted(folder.rglob("*")):
+            target.write(path, path.relative_to(work))
+    print(archive)
 
 
 def main():
@@ -61,33 +91,9 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(2) as pool:
         built = list(pool.map(lambda item: build(item, work, extra[item["name"]]), implements))
 
-    folder = work / NAME
-    shutil.rmtree(folder, ignore_errors=True)
-    shutil.copytree(HERE / "files", folder)
-    licenses = folder / "licenses"
-    licenses.mkdir()
     hub, version = download_hub(package["hub"], work / "hub")
-    shutil.copy(hub / "can-tcp-hub.exe", folder)
-    for name in ("LICENSE", "THIRD_PARTY"):
-        shutil.copy(next(hub.glob(name + "*")), licenses / ("can-tcp-hub-%s.txt" % name))
-    shutil.copy(HERE / "AgIsoStack-LICENSE.txt", licenses)
-    sources = ["The source code of the programs in this package", "", "can-tcp-hub.exe, WTFPL, %s" % version,
-               "    https://github.com/" + package["hub"]["repo"]]
-    for item, (program, source) in zip(implements, built):
-        shutil.copy(program, folder / (item["name"] + ".exe"))
-        for name in item["licenses"]:
-            shutil.copy(source / name, licenses / ("%s-%s.txt" % (item["name"], name)))
-        sources += ["", "%s.exe, %s" % (item["name"], item["license"]), "    %s/tree/%s" % (item["repo"], item["commit"])]
-    sources += ["", "AgIsoStack++, MIT, is in all the implements", "    https://github.com/Open-Agriculture/AgIsoStack-plus-plus",
-                "", "The programs come with no warranty, see the licenses folder.",
-                "How the package was made: https://github.com/gunicsba/gunicsba.github.io/tree/main/ISOBUS/proba_csomag"]
-    (folder / "SOURCES.txt").write_text("\n".join(sources) + "\n", encoding="utf-8-sig", newline="\r\n")
-
-    archive = work / (NAME + ".zip")
-    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as target:
-        for path in sorted(folder.rglob("*")):
-            target.write(path, path.relative_to(work))
-    print(archive)
+    for language in NAMES:
+        pack(language, work, package, built, hub, version)
 
 
 if __name__ == "__main__":

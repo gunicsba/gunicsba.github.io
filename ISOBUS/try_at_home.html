@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ISOBUS: try it at home</title>
+  <meta name="description" content="Try an ISOBUS implement on a Windows PC, without a tractor or hardware." />
+  <meta property="og:title" content="Try ISOBUS at home">
+  <meta property="og:description" content="A terminal, a tractor and an implement on one Windows PC, no hardware needed. Open source.">
+  <meta property="og:url" content="https://gunicsba.github.io/ISOBUS/try_at_home.html">
+  <link rel="alternate" hreflang="hu" href="/ISOBUS/otthoni_proba_hu.html">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <style>
+    .wrap{max-width:820px}
+    .lead{font-size:18px;margin:0 0 20px}
+    .lang{margin-left:auto;white-space:nowrap}
+    .lang a,.txt a{color:var(--accent)}
+    .btn{display:inline-block;padding:12px 20px;border-radius:12px;font-weight:600;text-decoration:none;background:var(--accent-2);color:#fff;margin:4px 8px 4px 0}
+    .txt a.btn{color:#fff}
+    .btn:focus-visible,.txt a:focus-visible{outline:none;box-shadow:var(--ring)}
+    ol.steps{padding-left:26px} ol.steps>li{margin:0 0 18px} ol.steps>li::marker{font-weight:800}
+    .txt li{margin:4px 0}
+    .note{border-left:4px solid #f59e0b;background:var(--card);padding:10px 14px;border-radius:0 12px 12px 0;margin:14px 0}
+    code{background:var(--card);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+    figure{margin:18px 0} figure img{width:100%;max-width:630px;height:auto;border-radius:10px;display:block}
+    figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+    .pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px} .pics figure{margin:0}
+    .tbl{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:15px}
+    th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid rgba(148,163,184,.25);vertical-align:top} th{color:var(--muted);font-size:13px}
+    .tbl code { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap txt">
+    <header>
+      <a class="logo" href="/" aria-label="gunicsba.github.io" style="text-decoration:none;color:#fff">AOG</a>
+      <h1 class="title">ISOBUS: try it at home</h1>
+      <div class="lang"><a href="/ISOBUS/otthoni_proba_hu.html" lang="hu">Magyar</a></div>
+    </header>
+
+    <p class="lead">See how an ISOBUS implement works without a tractor, an implement or a controller board. All you need is a Windows PC; everything else is software.</p>
+
+    <h2>What runs on the PC?</h2>
+    <ul>
+      <li><b>Hub:</b> the shared "CAN bus" that the others connect to.</li>
+      <li><b>Terminal:</b> AgIsoVirtualTerminal, in place of the tractor's display.</li>
+      <li><b>Virtual implements:</b> a strip-till machine, a sprayer, a seeder, a potato planter, a relay block and a combine shaft speed monitor. Each is the real control program, on a simulated machine. Several can run at once.</li>
+      <li><b>Virtual tractor:</b> sends speed, PTO speed and hitch position.</li>
+    </ul>
+    <figure><img src="/ISOBUS/otthoni_proba/harom_munkagep.png" alt="Three implements on the terminal at once, with the sprayer in front (its screens are in Hungarian)" width="788" height="513" loading="lazy"><figcaption>Three implements on the terminal at once, with the sprayer in front (its screens are in Hungarian)</figcaption></figure>
+
+    <h2>Download</h2>
+    <p><a class="btn" href="/ISOBUS/ISOBUS_try_at_home.zip">Trial package (ZIP)</a> <a class="btn" href="/AOG/#vt">AgIsoVirtualTerminal</a></p>
+    <ul>
+      <li>You need terminal release <b>1.9.0 or newer</b>. The button above takes you to the latest one.</li>
+      <li>Nothing else to install. Python is no longer needed.</li>
+      <li>Source code of the programs: <a href="https://github.com/gunicsba/can-tcp-hub">hub</a>, <a href="https://github.com/gunicsba/AgIsoStripTill">strip-till and tractor</a>, <a href="https://github.com/davidbalogh92/Isobus_Esp_Sprayer">sprayer</a>, <a href="https://github.com/davidbalogh92/Isobus_ESP_seeder_V2">seeder</a>. The sprayer and the seeder are the work of Dávid Balogh, under GPL v3. The sources of the <a href="https://github.com/gunicsba/AgIsoKrumpliulteto">potato planter</a>, the <a href="https://github.com/gunicsba/AgIsoRelayBlock">relay block</a> and the <a href="https://github.com/leompa/ESP32_ISOBUS">shaft speed monitor</a> (by leompa) are public too.</li>
+    </ul>
+    <p><b>What is in the ZIP, put together on 24 December 2026:</b></p>
+    <div class="tbl"><table>
+      <tr><th>Program</th><th>What it is</th><th>Version</th></tr>
+      <tr><td><code>can-tcp-hub.exe</code></td><td>Hub</td><td><a href="https://github.com/gunicsba/can-tcp-hub/releases/tag/v0.1.1">0.1.1</a></td></tr>
+      <tr><td><code>StripTill.exe</code></td><td>Strip-till machine and virtual tractor</td><td><a href="https://github.com/gunicsba/AgIsoStripTill/tree/f0aaff3c50448730497bba4e297a7993e57ba0c6">f0aaff3</a></td></tr>
+      <tr><td><code>Sprayer.exe</code></td><td>Sprayer (Dávid Balogh)</td><td><a href="https://github.com/gunicsba/Isobus_Esp_Sprayer/tree/d9501438e64e662cfc07b78d52bb0bb460dcd45b">0.8.4</a></td></tr>
+      <tr><td><code>Seeder.exe</code></td><td>Seeder (Dávid Balogh)</td><td><a href="https://github.com/gunicsba/Isobus_ESP_seeder_V2/tree/e095edde46d2fea63e29561f1265b0ed4c214e62">2.7.0</a></td></tr>
+      <tr><td><code>PotatoPlanter.exe</code></td><td>Potato planter, work in progress</td><td><a href="https://github.com/gunicsba/AgIsoKrumpliulteto/tree/8b47e5c81ed3dff16c2e224eda7200c79635ffb5">0.1.1</a></td></tr>
+      <tr><td><code>RelayBlock.exe</code></td><td>Relay block, 8 relays and 8 inputs</td><td><a href="https://github.com/gunicsba/AgIsoRelayBlock/tree/47d184669719890e97ab60c6432588c0e30b6d7b">47d1846</a></td></tr>
+      <tr><td><code>ShaftSpeeds.exe</code></td><td>Combine shaft speed monitor (leompa)</td><td><a href="https://github.com/gunicsba/leompa-ESP32_ISOBUS/tree/0fbdba2c441887163377af231f3244e923618ba9">0fbdba2</a></td></tr>
+      <tr><td><code>IopLoader.exe</code></td><td>IOP loader, puts any set of screens on the terminal (Miklos Marton)</td><td><a href="https://github.com/Open-Agriculture/AgIsoStack-plus-plus/tree/7518c62923f8c50c0eab045ce35b8e454d04ac15/examples/virtual_terminal/iop_load_tester">7518c62</a></td></tr>
+      <tr><td><code>Piano.exe</code></td><td>Piano, for trying the sounds of the terminal</td><td><a href="https://github.com/gunicsba/AgIsoPiano/tree/2c6bd2b915a44753759ccde7bc1a71bf7885425d">2c6bd2b</a></td></tr>
+    </table></div>
+
+    <h2>Starting it</h2>
+    <ol class="steps">
+      <li><b>Extract the ZIP</b> to a folder. If Windows warns about the program: More info → Run anyway.</li>
+      <li><b>Start the hub:</b> <code>1_hub.bat</code>. Leave its window open. The page that opens in the browser (<code>http://127.0.0.1:30080</code>) shows who is on the bus. If the firewall asks, private networks are enough.</li>
+      <li><b>Set up the terminal:</b> Configure → Configure CAN Hardware, driver <b>Proemion CANlink</b>, address <code>127.0.0.1:30000</code>. Then Control → Start/Stop.</li>
+      <li><b>Start an implement:</b> <code>2_strip_till.bat</code> is the strip-till machine, <code>4_sprayer.bat</code> the sprayer, <code>5_seeder.bat</code> the seeder, <code>6_potato_planter.bat</code> the potato planter, <code>7_relay_block.bat</code> the relay block, <code>8_shaft_speeds.bat</code> the shaft speed monitor. It shows up on the left of the terminal after a few seconds; click it.</li>
+      <li><b>Start the tractor:</b> <code>3_tractor.bat</code>. This gives you speed and PTO.</li>
+    </ol>
+
+    <p>All ports of the hub are the same bus, and a port takes several programs. This is how we use them: <code>30000</code> terminal, <code>30001</code> TC, <code>30002</code> strip-till, <code>30003</code> tractor, <code>30004</code> the other implements.</p>
+
+    <h2>What to try</h2>
+    <p>The tractor window takes single keys, no Enter needed. Every press is a slightly different step, and upper and lower case differ:</p>
+    <div class="tbl"><table>
+      <tr><th>Key</th><th>What happens</th></tr>
+      <tr><td><code>S</code> / <code>s</code></td><td>Faster / slower, 0.2–0.4 km/h</td></tr>
+      <tr><td><code>P</code> / <code>p</code></td><td>PTO up / down, 200–400 rpm</td></tr>
+      <tr><td><code>H</code> / <code>h</code></td><td>Hitch up / down, 5–15 %</td></tr>
+      <tr><td><code>0</code></td><td>Stop</td></tr>
+    </table></div>
+    <h3>Sprayer</h3>
+    <ul>
+      <li><b>Master switch</b> (top right key): spraying starts and the l/min settles at the target. At 200 l/ha, 8 km/h and 4 metres that is 10.7 l/min.</li>
+      <li><b>Sections:</b> keys 1, 2 and 3 close and open them. The flow drops in proportion to the closed sections.</li>
+      <li><b>Speed:</b> speed up and slow down with the tractor, and the flow follows. At 12 km/h the pressure goes over the maximum and raises an alarm.</li>
+      <li>Its screens are only in Hungarian for now.</li>
+    </ul>
+    <h3>Seeder</h3>
+    <ul>
+      <li><b>Seeding:</b> while the tractor moves, both meters keep the set kg/ha at any speed.</li>
+      <li><b>Meters:</b> keys 1 and 2 switch them separately.</li>
+      <li><b>Language:</b> follows the terminal, English or Hungarian.</li>
+    </ul>
+    <p>The sprayer and the seeder do not save their settings, every start begins with the defaults.</p>
+    <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/permetezo.png" alt="Sprayer at work" width="686" height="513" loading="lazy"><figcaption>Sprayer at work</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/vetogep_en.png" alt="Seeder, switched off" width="630" height="480" loading="lazy"><figcaption>Seeder, switched off</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/en_1000.png" alt="Strip-till at work" width="630" height="480" loading="lazy"><figcaption>Strip-till at work</figcaption></figure></div>
+    <h3>Potato planter</h3>
+    <p>It cannot plant yet, but its motor already turns. All three functions open from the service screen (SZERVIZ) in the settings, and the work switch must be lifted for the test run. Its screens are only in Hungarian for now.</p>
+    <ul>
+      <li><b>Test run (PRÓBAFUTÁS):</b> set the target speed and plant spacing, press START, and the cup belt settles at the matching speed. No tractor needed.</li>
+      <li><b>Calibration (KALIBRÁCIÓ):</b> measures the pulses per cup over 10–100 cups.</li>
+      <li><b>Motor test (MOTOR):</b> the motor turns as long as you hold the FORGAT key.</li>
+    </ul>
+    <p>In the planter's window <code>m</code> is the work switch and <code>e</code> a jam, which raises an alarm during a test run. <code>a</code> prints the status. It does not save its settings.</p>
+    <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/krumpli_probafutas.png" alt="Potato planter, test run" width="630" height="480" loading="lazy"><figcaption>Potato planter, test run</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/krumpli_kalibracio.png" alt="Potato planter, calibration" width="630" height="480" loading="lazy"><figcaption>Potato planter, calibration</figcaption></figure></div>
+    <h3>Relay block</h3>
+    <ul>
+      <li><b>Relays:</b> keys R1–R8 switch them, and the squares show their state. The keys on the <code>&gt;&gt;</code> page only switch while you hold them.</li>
+      <li><b>Joystick:</b> the relays are AUX-N functions too, so the terminal can assign them to joystick buttons. There is no joystick in the package.</li>
+      <li><b>Inputs:</b> keys <code>1</code>–<code>8</code> in the relay block's window switch them, like a limit switch. An active input switches off and locks the relay of the same number, and a <code>!</code> appears next to its name.</li>
+    </ul>
+    <p>In its window <code>h</code> is a fault of the relay expander and <code>a</code> prints the status.</p>
+    <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/relemodul.png" alt="Relay block, R3 locked" width="630" height="480" loading="lazy"><figcaption>Relay block, R3 locked</figcaption></figure></div>
+    <h3>Combine shaft speed monitor</h3>
+    <p>A project by leompa: it shows the speed of five shafts, and warns when one stops or the grain tank is full. Its screens are in Spanish. Its window takes commands, with Enter at the end:</p>
+    <div class="tbl"><table>
+      <tr><th>Command</th><th>What happens</th></tr>
+      <tr><td><code>rpm 2 0</code></td><td>Shaft 2 stops, and raises an alarm a few seconds later</td></tr>
+      <tr><td><code>rpm 2 280</code></td><td>It turns again</td></tr>
+      <tr><td><code>sensor 1</code></td><td>The grain tank is full</td></tr>
+    </table></div>
+    <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/fordulatszam_riasztas.png" alt="Alarm: one of the shafts does not turn" width="630" height="480" loading="lazy"><figcaption>Alarm: one of the shafts does not turn</figcaption></figure></div>
+    <h3>Piano: the sounds of the terminal</h3>
+    <p><code>10_piano.bat</code> tries the sound commands of the terminal. The terminal makes the sound, so only one note plays at a time.</p>
+    <ul>
+      <li><b>Keys:</b> they sound as long as you hold them. OCT + and − change the octave, VOL + and − the volume.</li>
+      <li><b>GRIEG:</b> In the Hall of the Mountain King, faster and faster. <b>E-E-E!</b> is our own piece for one impatient note. STOP ends it.</li>
+      <li><b>3x BEEP, SCALE:</b> repeated beeps, and what the speaker can do from low to high.</li>
+      <li><b>ALARM 1–3:</b> the three alarm sounds of the terminal. OK takes you back.</li>
+    </ul>
+    <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/zongora_en.png" alt="Piano on the terminal" width="630" height="480" loading="lazy"><figcaption>Piano on the terminal</figcaption></figure></div>
+    <h3>Strip-till</h3>
+    <ul>
+      <li><b>ON/OFF:</b> starts the control, and the pressures of the carriage, the row cleaner and the closer settle at TARGET. Set a target with − and +, or click the number to type it.</li>
+      <li><b>Inputs:</b> zero point, divisor and fault limits for every analog input.</li>
+      <li><b>Outputs:</b> proportional PWM, two-way or timed (air) valve.</li>
+      <li><b>Test:</b> set the outputs one by one and see all inputs next to them. Stop the tractor first (<code>0</code> key) and switch the control off.</li>
+      <li><b>Bus data:</b> what the tractor sends.</li>
+      <li><b>Geometry:</b> rows, row spacing, connection.</li>
+    </ul>
+    <p>The strip-till window takes commands, with Enter at the end:</p>
+    <div class="tbl"><table>
+      <tr><th>Command</th><th>What happens</th></tr>
+      <tr><td><code>supply 50</code></td><td>The supply pressure drops. It raises an alarm if the low limit is set on AIN3.</td></tr>
+      <tr><td><code>sensor 0 0</code></td><td>Unplugged pressure sensor</td></tr>
+      <tr><td><code>din 0 1</code></td><td>Work switch on</td></tr>
+    </table></div>
+    <div class="pics" style="margin-top:18px"><figure><img src="/ISOBUS/otthoni_proba/en_1001.png" alt="Input calibration" width="630" height="480" loading="lazy"><figcaption>Input calibration</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/en_1003.png" alt="Test" width="630" height="480" loading="lazy"><figcaption>Test</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/en_1100.png" alt="Low supply pressure" width="630" height="480" loading="lazy"><figcaption>Low supply pressure</figcaption></figure></div>
+
+    <h2>Next step: a real board</h2>
+    <p>The controllers of the four machines also compile for the ESP32S3 RCv1.7 board, which plugs into the connector in the cab with an InCab cable. The relay block is made for the Waveshare ESP32-S3-ETH-8DI-8RO-C board, and the shaft speed monitor for a plain ESP32. That shows you whether the tractor's own display recognises it.</p>
+    <ul>
+      <li><a href="https://claude.ai/artifact/KNkvet8QCzuHFW9gzfkVGT">Pinout of the board</a></li>
+      <li><a href="https://github.com/gunicsba/AgIsoStripTill">Source code of the strip-till controller and the board's firmware</a></li>
+      <li><a href="https://github.com/gunicsba/AgIsoStripTill/blob/main/docs/en/README.md">Operating manual of the strip-till controller</a></li>
+    </ul>
+    <div class="note"><b>This is a starting point, not a finished product.</b> The board firmware has not run on a real machine yet and is not AEF certified. Only connect valves after checking the outputs on the test page, and only if you can shut off the hydraulics or the air separately.</div>
+
+    <h2>Similar projects</h2>
+    <div class="tbl"><table>
+      <tr><th>Project</th><th>What it does</th><th>State</th></tr>
+      <tr><td><a href="https://github.com/davidbalogh92/Isobus_Esp_Sprayer">Sprayer</a> (Dávid Balogh)</td><td>Sections, rate control, TC. Made for the same RCv1.7 board.</td><td>Tested on the bench</td></tr>
+      <tr><td><a href="https://github.com/davidbalogh92/Isobus_ESP_seeder_V2">Seeder</a> (Dávid Balogh)</td><td>Metering, calibration, TC</td><td>Firmware to download</td></tr>
+      <tr><td><a href="https://github.com/gunicsba/AgIsoExamples/tree/main/esp32/seeder">Seeder example</a></td><td>Simple sample with 8 relays and 8 inputs</td><td>Tested on a John Deere terminal</td></tr>
+      <tr><td><a href="https://github.com/gunicsba/AgIsoRelayBlock">Relay box</a></td><td>8 relays from the terminal and a joystick. The relay block of the trial package.</td><td>Tested on the bench</td></tr>
+      <tr><td><a href="https://github.com/gunicsba/AgIsoKrumpliulteto">Potato planter</a></td><td>Electric cup belt drive: motor test, calibration, test run. The potato planter of the trial package.</td><td>Cannot plant yet, not tried on a machine</td></tr>
+      <tr><td><a href="https://github.com/leompa/ESP32_ISOBUS">Combine shaft speed monitor</a> (leompa)</td><td>Speed of five shafts on the terminal, with alarms. The shaft speed monitor of the trial package.</td><td>Active development</td></tr>
+      <tr><td><a href="https://github.com/Arjan-Woltjer/NeptuneGPS_Triton">Neptune Triton</a> (Arjan Woltjer)</td><td>A whole collection: <b>plough</b>, leveling bucket, planter and sprayer control. The plough also works over ISOBUS.</td><td>Active development</td></tr>
+      <tr><td><a href="https://github.com/gunicsba/AgIsoPiano">Piano</a></td><td>For trying the sounds of the terminal. The piano of the trial package.</td><td>Tried with AgIsoVirtualTerminal</td></tr>
+      <tr><td><a href="https://github.com/gunicsba/AgIsoObjectPoolCollection">Object pool collection</a></td><td>Screens (<code>.iop</code>) and device descriptions (<code>.ddop</code>) of real implements, for testing. You can send in your own.</td><td>Growing</td></tr>
+    </table></div>
+    <p>More: <a href="https://github.com/Open-Agriculture/AgIsoStack-plus-plus/discussions/1035">what others build with AgIsoStack++</a>.</p>
+    <p><b>Free RTK corrections for steering:</b> <a href="https://docs.centipede.fr/">Centipede</a> is an open community network of base stations, available over NTRIP. Check the <a href="https://map.centipede.fr/">map</a> for a base near you.</p>
+    <p><b>Still missing:</b> we would like to make an affordable ISOBUS yield monitor for combines. If you want to help or test it, write to us.</p>
+
+    <h2>Your own screens</h2>
+    <p>The screens are defined in one Python file (<code>tools/make_pool.py</code>). <code>vt-render</code> turns it into pictures without a CAN bus or a terminal; some of the pictures on this page were made with it. The Windows version is among the <a href="https://github.com/Open-Agriculture/AgIsoVirtualTerminal/releases">terminal's releases</a>.</p>
+
+    <p><b>See them on the terminal too:</b> drop the <code>.iop</code> file on <code>9_iop_loader.bat</code> of the package. In its window <code>n</code> and <code>p</code> go through the screens, a number goes to that screen, and <code>q</code> quits (with Enter at the end). It only shows the screens, there is no controller behind them. Do not run it together with the shaft speed monitor, as they use the same identity. There are samples in the <a href="https://github.com/gunicsba/AgIsoObjectPoolCollection">object pool collection</a>.</p>
+
+    <h2>Your own implement in the package</h2>
+    <p>If your controller is built on AgIsoStack++, it can be built as a PC program too and tried without a board. This is what we did with the sprayer and the seeder, without changing their control code. The <a href="https://github.com/gunicsba/gunicsba.github.io/blob/main/ISOBUS/proba_csomag/PROMPT.md">prompt that makes Claude do it</a> (in Hungarian) and the <a href="https://github.com/gunicsba/gunicsba.github.io/tree/main/ISOBUS/proba_csomag">script that puts the package together</a> are public.</p>
+    <p><b><a href="https://github.com/gunicsba/gunicsba.github.io/blob/main/ISOBUS/ai/DEMO_EN.md">Publishing your own demo, step by step</a></b>: what the program needs, what to check, and how it can get into this package.</p>
+
+    <h2>Show what you made!</h2>
+    <p>AgIsoStack++ has a thread on GitHub where anyone can <a href="https://github.com/Open-Agriculture/AgIsoStack-plus-plus/discussions/1035">show their own project</a>. A few sentences, a picture and a link are enough. Unfinished work is welcome too.</p>
+
+    <h2>If it does not work</h2>
+    <ul>
+      <li><b>The terminal keeps dropping the implement</b> ("the device did not answer"): restart Windows. On our PC the connections inside the computer were stalling, and that fixed it.</li>
+      <li><b>The hub window stops with an error:</b> a hub is probably running already, or another program has the port. The window tells you which.</li>
+      <li><b>"No connection":</b> the hub has to be started first.</li>
+      <li><b>No Proemion CANlink in the list:</b> the terminal is an older one, see Download.</li>
+      <li><b>The implement does not show up:</b> check that you started the terminal with Control → Start/Stop.</li>
+      <li><b>The test does not start:</b> speed must be 0 and the control off.</li>
+    </ul>
+
+    <h2>Good to know</h2>
+    <ul>
+      <li><b>Independent project.</b> This is open source community work. It is not sponsored or endorsed by the AEF (Agricultural Industry Electronics Foundation), and we have no connection with it. Product and brand names belong to their owners.</li>
+      <li><b>Made with Claude.</b> Claude helped to make the example program and this page. If you want to try it, <a href="https://claude.ai/referral/YOn6rU44FQ" rel="sponsored noopener">here is my referral link</a>: I may get a reward if you subscribe through it. The number of trial places is limited.</li>
+    </ul>
+
+    <h2>Developing with Claude?</h2>
+    <p>We collected the notes worth giving to Claude for an ISOBUS project: <a href="https://github.com/gunicsba/gunicsba.github.io/blob/main/ISOBUS/ai/CLAUDE.md">CLAUDE.md template</a>, <a href="https://github.com/gunicsba/gunicsba.github.io/blob/main/ISOBUS/ai/agisostack.md">AgIsoStack++ notes</a>, <a href="https://github.com/gunicsba/gunicsba.github.io/blob/main/ISOBUS/ai/testing.md">testing without hardware</a>. <a href="https://github.com/gunicsba/gunicsba.github.io/blob/main/ISOBUS/ai/README.md">All the files and real examples</a>.</p>
+
+    <footer class="foot"><div class="links"><a href="/ISOBUS/">← ISOBUS</a></div></footer>
+  </div>
+</body>
+</html>

@@ -2,22 +2,52 @@
   "hub": { "repo": "gunicsba/can-tcp-hub", "asset": "*windows*.zip" },
   "implements": [
     {
-      "name": "StripTill", "target": "StripTill", "license": "MIT",
+      "name": "StripTill", "hu": "StripTill", "en": "StripTill", "target": "StripTill", "license": "MIT",
       "repo": "https://github.com/gunicsba/AgIsoStripTill", "commit": "f0aaff3c50448730497bba4e297a7993e57ba0c6",
       "source": ".", "licenses": ["LICENSE"],
       "cmake": ["-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded", "-DCMAKE_CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /MP3"]
     },
     {
-      "name": "Permetezo", "target": "virtual_sprayer", "license": "GPL-3.0-or-later, copyright (C) 2026 Balogh Dávid",
+      "name": "Permetezo", "hu": "Permetezo", "en": "Sprayer", "target": "virtual_sprayer", "license": "GPL-3.0-or-later, copyright (C) 2026 Balogh Dávid",
       "repo": "https://github.com/gunicsba/Isobus_Esp_Sprayer", "commit": "d9501438e64e662cfc07b78d52bb0bb460dcd45b",
       "source": "host", "licenses": ["LICENSE", "NOTICE"],
       "cmake": ["-DSPRAYER_VIRTUAL_IMPLEMENT=ON"]
     },
     {
-      "name": "Vetogep", "target": "virtual_seeder", "license": "GPL-3.0-or-later, copyright (C) 2026 Balogh Dávid",
+      "name": "Vetogep", "hu": "Vetogep", "en": "Seeder", "target": "virtual_seeder", "license": "GPL-3.0-or-later, copyright (C) 2026 Balogh Dávid",
       "repo": "https://github.com/gunicsba/Isobus_ESP_seeder_V2", "commit": "e095edde46d2fea63e29561f1265b0ed4c214e62",
       "source": "host", "licenses": ["LICENSE", "NOTICE"],
       "cmake": ["-DSEEDER_VIRTUAL_IMPLEMENT=ON"]
+    },
+    {
+      "name": "Krumpliulteto", "hu": "Krumpliulteto", "en": "PotatoPlanter", "target": "Krumpliulteto", "license": "WTFPL, with parts from Balogh Dávid's seeder, see its NOTICE",
+      "repo": "https://github.com/gunicsba/AgIsoKrumpliulteto", "commit": "8b47e5c81ed3dff16c2e224eda7200c79635ffb5",
+      "source": "pc", "licenses": ["LICENSE", "firmware/NOTICE"],
+      "cmake": ["-DCMAKE_CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /MP3"]
+    },
+    {
+      "name": "AgIsoRelayBlock", "hu": "Relemodul", "en": "RelayBlock", "target": "AgIsoRelayBlock", "license": "WTFPL",
+      "repo": "https://github.com/gunicsba/AgIsoRelayBlock", "commit": "47d184669719890e97ab60c6432588c0e30b6d7b",
+      "source": "pc", "licenses": ["LICENSE"],
+      "cmake": ["-DCMAKE_CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /MP3"]
+    },
+    {
+      "name": "Fordulatszam", "hu": "Fordulatszam", "en": "ShaftSpeeds", "target": "VirtualRpmCounter", "license": "by leompa, the author has not chosen a licence yet",
+      "repo": "https://github.com/gunicsba/leompa-ESP32_ISOBUS", "commit": "0fbdba2c441887163377af231f3244e923618ba9",
+      "source": "host", "licenses": [],
+      "cmake": ["-DSTACK_VERSION=7518c62", "-DCMAKE_CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /MP3"]
+    },
+    {
+      "name": "IopLoader", "hu": "IopLoader", "en": "IopLoader", "target": "iop_loader", "license": "MIT, an example of AgIsoStack++ by Miklos Marton",
+      "repo": "https://github.com/Open-Agriculture/AgIsoStack-plus-plus", "commit": "7518c62923f8c50c0eab045ce35b8e454d04ac15",
+      "source": ".", "licenses": ["LICENSE"],
+      "cmake": ["-DBUILD_EXAMPLES=ON", "-DCAN_DRIVER=ProemionCANlink", "-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded", "-DCMAKE_CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /MP3"]
+    },
+    {
+      "name": "Piano", "hu": "Zongora", "en": "Piano", "target": "Piano", "license": "MIT",
+      "repo": "https://github.com/gunicsba/AgIsoPiano", "commit": "2c6bd2b915a44753759ccde7bc1a71bf7885425d",
+      "source": ".", "licenses": ["LICENSE"],
+      "cmake": ["-DCMAKE_CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /MP3"]
     }
   ]
 }
