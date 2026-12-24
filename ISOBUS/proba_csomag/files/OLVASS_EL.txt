@@ -1,0 +1,19 @@
+ISOBUS otthoni proba
+Reszletes leiras: https://gunicsba.github.io/ISOBUS/otthoni_proba_hu.html
+
+1_hub.bat                 a kozos "CAN busz", az allapota: http://127.0.0.1:30080
+AgIsoVirtualTerminal      Configure > Configure CAN Hardware > Proemion CANlink, cim: 127.0.0.1
+                          majd Control > Start/Stop
+3_traktor_tractor.bat     a virtualis traktor: sebesseg, TLT, fuggesztes
+
+Munkagepek, egyszerre tobb is mehet:
+2_munkagep_HU.bat         savos lazito (strip-till)
+4_permetezo_sprayer.bat   Balogh David permetezoje (magyar kepernyok)
+5_vetogep_seeder.bat      Balogh David vetogepe (a terminal nyelven, magyarul vagy angolul)
+
+Portok (mind ugyanaz a busz): 30000 terminal, 30001 TC, 30002 savos lazito, 30003 traktor,
+30004 permetezo es vetogep
+
+Traktor gombok: S/s gyorsit/lassit, P/p TLT fel/le, H/h emel/enged, 0 megall
+
+Licencek es forraskod: licenses mappa, SOURCES.txt

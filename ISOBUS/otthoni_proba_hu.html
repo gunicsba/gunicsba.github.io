@@ -47,38 +47,34 @@
     <ul>
       <li><b>Hub:</b> a közös „CAN busz”, erre csatlakozik a többi.</li>
       <li><b>Terminál:</b> az AgIsoVirtualTerminal, a traktor kijelzője helyett.</li>
-      <li><b>Virtuális munkagép:</b> egy sávos lazító vezérlője, szimulált munkahengerekkel.</li>
+      <li><b>Virtuális munkagépek:</b> sávos lazító, permetező és vetőgép. Mindegyik a gép valódi vezérlőprogramja, szimulált gépen. Egyszerre több is mehet.</li>
       <li><b>Virtuális traktor:</b> sebességet, TLT fordulatot és függesztés-állást küld.</li>
     </ul>
-    <figure><img src="/ISOBUS/otthoni_proba/hu_1000.png" alt="A munkagép főképernyője: cél és tényleges nyomás, betáp, sebesség, TLT" width="630" height="480" loading="lazy"><figcaption>A munkagép főképernyője: cél és tényleges nyomás, betáp, sebesség, TLT</figcaption></figure>
+    <figure><img src="/ISOBUS/otthoni_proba/harom_munkagep.png" alt="A három munkagép egyszerre a terminálon, elöl a permetező" width="788" height="513" loading="lazy"><figcaption>A három munkagép egyszerre a terminálon, elöl a permetező</figcaption></figure>
 
     <h2>Letöltés</h2>
     <p><a class="btn" href="/ISOBUS/ISOBUS_otthoni_proba.zip">Próbacsomag (ZIP)</a> <a class="btn" href="/AOG/#vt">AgIsoVirtualTerminal</a></p>
     <ul>
       <li>A terminálból <b>1.9.0 vagy újabb</b> kiadás kell. A fenti gomb a legfrissebbhez visz.</li>
-      <li>A hubhoz <a href="https://www.python.org/downloads/">Python 3.8 vagy újabb</a> kell. Telepítéskor pipáld be az „Add python.exe to PATH” sort.</li>
+      <li>Mást nem kell telepíteni. Python sem kell már hozzá.</li>
+      <li>A programok forráskódja: <a href="https://github.com/gunicsba/can-tcp-hub">hub</a>, <a href="https://github.com/gunicsba/AgIsoStripTill">sávos lazító és traktor</a>, <a href="https://github.com/davidbalogh92/Isobus_Esp_Sprayer">permetező</a>, <a href="https://github.com/davidbalogh92/Isobus_ESP_seeder_V2">vetőgép</a>. A két utóbbi Balogh Dávid munkája, GPL v3 licenccel.</li>
     </ul>
+    <!-- ZIP-NOTE: delete when the new ZIP is uploaded -->
+    <div class="note"><b>A ZIP frissítése folyamatban.</b> A letölthető csomag még a régi: csak a sávos lazító van benne, és a hubjához <a href="https://www.python.org/downloads/">Python</a> kell. Az új hamarosan felkerül.</div>
+    <!-- /ZIP-NOTE -->
 
     <h2>Indítás</h2>
     <ol class="steps">
       <li><b>Csomagold ki a ZIP-et</b> egy mappába. Ha a Windows figyelmeztet a programra: További információ → Futtatás mindenképp.</li>
-      <li><b>Indítsd el a hubot:</b> <code>1_hub.bat</code>. Az ablak maradjon nyitva. Ha a tűzfal kérdez, magánhálózatra elég engedélyezni.</li>
+      <li><b>Indítsd el a hubot:</b> <code>1_hub.bat</code>. Az ablak maradjon nyitva. A böngészőben megnyíló oldalon (<code>http://127.0.0.1:30080</code>) látod, ki van a buszon. Ha a tűzfal kérdez, magánhálózatra elég engedélyezni.</li>
       <li><b>Állítsd be a terminált:</b> Configure → Configure CAN Hardware, a driver legyen <b>Proemion CANlink</b>, a cím <code>127.0.0.1:30000</code>. Utána Control → Start/Stop.</li>
-      <li><b>Indítsd el a munkagépet:</b> <code>2_munkagep_HU.bat</code>. Pár másodperc múlva megjelenik a terminál bal oldalán, kattints rá.</li>
+      <li><b>Indíts el egy munkagépet:</b> <code>2_munkagep_HU.bat</code> a sávos lazító, <code>4_permetezo_sprayer.bat</code> a permetező, <code>5_vetogep_seeder.bat</code> a vetőgép. Pár másodperc múlva megjelenik a terminál bal oldalán, kattints rá.</li>
       <li><b>Indítsd el a traktort:</b> <code>3_traktor_tractor.bat</code>. Ettől lesz sebesség és TLT fordulat.</li>
     </ol>
 
-    <p>A hubon minden port ugyanaz a busz, de programonként külön portot használunk: <code>30000</code> terminál, <code>30001</code> TC, <code>30002</code> munkagép, <code>30003</code> traktor.</p>
+    <p>A hubon minden port ugyanaz a busz, egy porton több program is lehet. Így osztottuk ki: <code>30000</code> terminál, <code>30001</code> TC, <code>30002</code> sávos lazító, <code>30003</code> traktor, <code>30004</code> permetező és vetőgép.</p>
 
     <h2>Mit próbálj ki?</h2>
-    <ul>
-      <li><b>BE/KI:</b> elindul a szabályzás, az AKT nyomás beáll a CÉL értékre. A célt a mezőre kattintva írhatod át.</li>
-      <li><b>Bemenet:</b> nullpont, osztó és hibahatárok az összes analóg bemenethez.</li>
-      <li><b>Kimenet:</b> arányos PWM, kétirányú vagy impulzusos (levegős) szelep.</li>
-      <li><b>Teszt:</b> a kimenetek egyenként állíthatók, mellettük látszik az összes bemenet. Előbb állítsd meg a traktort (<code>0</code> gomb), és legyen kikapcsolva a szabályzás.</li>
-      <li><b>Buszadat:</b> mit küld a traktor.</li>
-      <li><b>Geometria:</b> sorok, sortáv, csatlakozás.</li>
-    </ul>
     <p>A traktor ablakában egy-egy gombot nyomj, Enter nem kell. Minden nyomás kicsit más lépés, a kis- és nagybetű számít:</p>
     <div class="tbl"><table>
       <tr><th>Gomb</th><th>Mi történik</th></tr>
@@ -87,7 +83,30 @@
       <tr><td><code>H</code> / <code>h</code></td><td>Függesztés emel / enged, 5–15 %</td></tr>
       <tr><td><code>0</code></td><td>Megáll</td></tr>
     </table></div>
-    <p>A munkagép ablakába parancsot írhatsz, Enterrel a végén:</p>
+    <h3>Permetező</h3>
+    <ul>
+      <li><b>Főkapcsoló</b> (jobb felső gomb): elindul a kijuttatás, a l/perc beáll a célra. 200 l/ha, 8 km/h és 4 méter mellett ez 10,7 l/perc.</li>
+      <li><b>Szakaszok:</b> az 1, 2, 3 gomb zárja és nyitja őket. A zárt szakasszal arányosan csökken az átfolyás.</li>
+      <li><b>Sebesség:</b> gyorsíts és lassíts a traktorral, az átfolyás követi. 12 km/h-nál már a maximum fölé megy a nyomás, és riaszt.</li>
+    </ul>
+    <h3>Vetőgép</h3>
+    <ul>
+      <li><b>Vetés:</b> ha a traktor halad, a két adagoló a beállított kg/ha-t tartja, bármilyen gyorsan mész.</li>
+      <li><b>Adagolók:</b> az 1-es és 2-es gombbal külön kapcsolhatók.</li>
+      <li><b>Nyelv:</b> a terminál nyelvét követi, magyarul vagy angolul.</li>
+    </ul>
+    <p>A permetező és a vetőgép a beállításait nem menti, minden indítás az alapértékekkel kezdődik.</p>
+    <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/permetezo.png" alt="Permetező munka közben" width="686" height="513" loading="lazy"><figcaption>Permetező munka közben</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/vetogep_hu.png" alt="Vetőgép munka közben" width="686" height="513" loading="lazy"><figcaption>Vetőgép munka közben</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/hu_1000.png" alt="Sávos lazító munka közben" width="630" height="480" loading="lazy"><figcaption>Sávos lazító munka közben</figcaption></figure></div>
+    <h3>Sávos lazító</h3>
+    <ul>
+      <li><b>BE/KI:</b> elindul a szabályzás, a kocsi, a sávtisztító és a lezáró nyomása beáll a CÉL értékre. A célt a − és + gombbal állíthatod, vagy a számra kattintva átírhatod.</li>
+      <li><b>Bemenet:</b> nullpont, osztó és hibahatárok az összes analóg bemenethez.</li>
+      <li><b>Kimenet:</b> arányos PWM, kétirányú vagy impulzusos (levegős) szelep.</li>
+      <li><b>Teszt:</b> a kimenetek egyenként állíthatók, mellettük látszik az összes bemenet. Előbb állítsd meg a traktort (<code>0</code> gomb), és legyen kikapcsolva a szabályzás.</li>
+      <li><b>Buszadat:</b> mit küld a traktor.</li>
+      <li><b>Geometria:</b> sorok, sortáv, csatlakozás.</li>
+    </ul>
+    <p>A sávos lazító ablakába parancsot írhatsz, Enterrel a végén:</p>
     <div class="tbl"><table>
       <tr><th>Parancs</th><th>Mi történik</th></tr>
       <tr><td><code>supply 50</code></td><td>Leesik a betáp nyomás. Ha az AIN3-nál be van állítva az alsó határ, riaszt.</td></tr>
@@ -97,18 +116,19 @@
     <div class="pics" style="margin-top:18px"><figure><img src="/ISOBUS/otthoni_proba/hu_1001.png" alt="Bemenet kalibráció" width="630" height="480" loading="lazy"><figcaption>Bemenet kalibráció</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/hu_1003.png" alt="Teszt" width="630" height="480" loading="lazy"><figcaption>Teszt</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/hu_1100.png" alt="Alacsony betáp nyomás" width="630" height="480" loading="lazy"><figcaption>Alacsony betáp nyomás</figcaption></figure></div>
 
     <h2>A következő lépés: valódi panel</h2>
-    <p>Ugyanez a vezérlő az ESP32S3 RCv1.7 panelre is lefordul, és InCab kábellel a fülkében lévő csatlakozóra köthető. Így a traktor saját kijelzőjén nézheted meg, felismeri-e.</p>
+    <p>Mindhárom vezérlő az ESP32S3 RCv1.7 panelre is lefordul, és InCab kábellel a fülkében lévő csatlakozóra köthető. Így a traktor saját kijelzőjén nézheted meg, felismeri-e.</p>
     <ul>
       <li><a href="https://claude.ai/artifact/KNkvet8QCzuHFW9gzfkVGT">A panel lábkiosztása</a> (angol)</li>
-      <li><a href="https://github.com/gunicsba/AgIsoStripTill">A munkagép forráskódja és a panel firmware-e</a></li>
+      <li><a href="https://github.com/gunicsba/AgIsoStripTill">A sávos lazító forráskódja és a panel firmware-e</a></li>
+      <li><a href="https://github.com/gunicsba/AgIsoStripTill/blob/main/docs/hu/README.md">A sávos lazító kezelési leírása</a></li>
     </ul>
     <div class="note"><b>Ez kiindulási váz, nem kész termék.</b> A paneles firmware valódi gépen még nem futott, és nem AEF-tanúsított. Szelepet csak akkor köss rá, ha előtte a tesztoldalon ellenőrizted a kimeneteket, és a hidraulikát vagy a levegőt külön is el tudod zárni.</div>
 
     <h2>Hasonló projektek</h2>
     <div class="tbl"><table>
       <tr><th>Projekt</th><th>Mire jó</th><th>Állapot</th></tr>
-      <tr><td><a href="https://github.com/davidbalogh92/Isobus_Esp_Sprayer">Permetező</a> (Balogh Dávid)</td><td>Szakaszolás, szabályzás, TC. Ugyanerre az RCv1.7 panelre készül.</td><td>Asztalon tesztelve</td></tr>
-      <tr><td><a href="https://github.com/davidbalogh92/Isobus_ESP_seeder_V2">Vetőgép</a> (Balogh Dávid)</td><td>Adagolók, leforgatás, TC</td><td>Letölthető firmware</td></tr>
+      <tr><td><a href="https://github.com/davidbalogh92/Isobus_Esp_Sprayer">Permetező</a> (Balogh Dávid)</td><td>Szakaszolás, szabályzás, TC, RCv1.7 panelre. A próbacsomag permetezője.</td><td>Asztalon tesztelve</td></tr>
+      <tr><td><a href="https://github.com/davidbalogh92/Isobus_ESP_seeder_V2">Vetőgép</a> (Balogh Dávid)</td><td>Adagolók, leforgatás, TC. A próbacsomag vetőgépe.</td><td>Letölthető firmware</td></tr>
       <tr><td><a href="https://github.com/gunicsba/AgIsoExamples/tree/main/esp32/seeder">Vetőgép példa</a></td><td>Egyszerű minta 8 relével és 8 bemenettel</td><td>John Deere terminálon kipróbálva</td></tr>
       <tr><td><a href="https://github.com/gunicsba/AgIsoRelayBlock">Relé doboz</a></td><td>8 relé a terminálról és joystickről</td><td>Asztalon tesztelve</td></tr>
       <tr><td><a href="https://github.com/gunicsba/AgIsoKrumpliulteto">Krumpliültető</a></td><td>Képernyők és tervezési jegyzet</td><td>Firmware még nincs</td></tr>
@@ -121,12 +141,15 @@
     <p><b>Ami még hiányzik a fa alól:</b> kombájn hozammérőt szeretnénk ISOBUS-on, baráti áron. Ha van kedved segíteni benne vagy kipróbálni, írj nekünk.</p>
 
     <h2>Saját képernyő</h2>
-    <p>A kinézet egy Python fájlban van (<code>tools/make_pool.py</code>). A <code>vt-render</code> CAN busz és terminál nélkül képet készít belőle, az oldal képei is így készültek. A Windowsos változat a <a href="https://github.com/Open-Agriculture/AgIsoVirtualTerminal/releases">terminál kiadásai</a> közt van.</p>
+    <p>A kinézet egy Python fájlban van (<code>tools/make_pool.py</code>). A <code>vt-render</code> CAN busz és terminál nélkül képet készít belőle, az oldal képeinek egy része is így készült. A Windowsos változat a <a href="https://github.com/Open-Agriculture/AgIsoVirtualTerminal/releases">terminál kiadásai</a> közt van.</p>
+
+    <h2>Saját munkagép a csomagba</h2>
+    <p>Ha a vezérlőd AgIsoStack++-ra épül, PC-s programként is lefordítható, és panel nélkül kipróbálható. A permetezőnél és a vetőgépnél is ezt csináltuk, a vezérlőkód változtatása nélkül. A <a href="https://github.com/gunicsba/gunicsba.github.io/blob/main/ISOBUS/proba_csomag/PROMPT.md">prompt, amivel a Claude elkészíti</a>, és a <a href="https://github.com/gunicsba/gunicsba.github.io/tree/main/ISOBUS/proba_csomag">csomag összerakó scriptje</a> is nyilvános.</p>
 
     <h2>Ha nem megy</h2>
     <ul>
       <li><b>A VT újra és újra eldobja a munkagépet</b> („the device did not answer”): indítsd újra a Windowst. Nálunk a gépen belüli hálózat akadozott, és ez megoldotta.</li>
-      <li><b>A hub ablaka hibával megáll:</b> nincs Python, vagy már fut egy hub.</li>
+      <li><b>A hub ablaka hibával megáll:</b> valószínűleg már fut egy hub, vagy más program foglalja a portot. Az ablak kiírja, melyik.</li>
       <li><b>„No connection”:</b> a hubot kell először elindítani.</li>
       <li><b>Nincs Proemion CANlink a listában:</b> régebbi a terminál, lásd a letöltésnél.</li>
       <li><b>Nem jelenik meg a munkagép:</b> nézd meg, elindítottad-e a terminált a Control → Start/Stop menüvel.</li>

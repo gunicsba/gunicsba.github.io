@@ -1,0 +1,23 @@
+{
+  "hub": { "repo": "gunicsba/can-tcp-hub", "asset": "*windows*.zip" },
+  "implements": [
+    {
+      "name": "StripTill", "target": "StripTill", "license": "MIT",
+      "repo": "https://github.com/gunicsba/AgIsoStripTill", "commit": "f0aaff3c50448730497bba4e297a7993e57ba0c6",
+      "source": ".", "licenses": ["LICENSE"],
+      "cmake": ["-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded", "-DCMAKE_CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /MP3"]
+    },
+    {
+      "name": "Permetezo", "target": "virtual_sprayer", "license": "GPL-3.0-or-later, copyright (C) 2026 Balogh Dávid",
+      "repo": "https://github.com/gunicsba/Isobus_Esp_Sprayer", "commit": "d9501438e64e662cfc07b78d52bb0bb460dcd45b",
+      "source": "host", "licenses": ["LICENSE", "NOTICE"],
+      "cmake": ["-DSPRAYER_VIRTUAL_IMPLEMENT=ON"]
+    },
+    {
+      "name": "Vetogep", "target": "virtual_seeder", "license": "GPL-3.0-or-later, copyright (C) 2026 Balogh Dávid",
+      "repo": "https://github.com/gunicsba/Isobus_ESP_seeder_V2", "commit": "e095edde46d2fea63e29561f1265b0ed4c214e62",
+      "source": "host", "licenses": ["LICENSE", "NOTICE"],
+      "cmake": ["-DSEEDER_VIRTUAL_IMPLEMENT=ON"]
+    }
+  ]
+}
