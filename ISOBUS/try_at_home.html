@@ -58,7 +58,7 @@
       <li>Nothing else to install. Python is no longer needed.</li>
       <li>Source code of the programs: <a href="https://github.com/gunicsba/can-tcp-hub">hub</a>, <a href="https://github.com/gunicsba/AgIsoStripTill">strip-till and tractor</a>, <a href="https://github.com/davidbalogh92/Isobus_Esp_Sprayer">sprayer</a>, <a href="https://github.com/davidbalogh92/Isobus_ESP_seeder_V2">seeder</a>. The sprayer and the seeder are the work of Dávid Balogh, under GPL v3. The sources of the <a href="https://github.com/gunicsba/AgIsoKrumpliulteto">potato planter</a>, the <a href="https://github.com/gunicsba/AgIsoRelayBlock">relay block</a> and the <a href="https://github.com/leompa/ESP32_ISOBUS">shaft speed monitor</a> (by leompa) are public too.</li>
     </ul>
-    <p><b>What is in the ZIP, put together on 24 December 2026:</b></p>
+    <p><b>What is in the ZIP, put together on 26 December 2026:</b></p>
     <div class="tbl"><table>
       <tr><th>Program</th><th>What it is</th><th>Version</th></tr>
       <tr><td><code>can-tcp-hub.exe</code></td><td>Hub</td><td><a href="https://github.com/gunicsba/can-tcp-hub/releases/tag/v0.1.1">0.1.1</a></td></tr>
@@ -71,6 +71,7 @@
       <tr><td><code>IopLoader.exe</code></td><td>IOP loader, puts any set of screens on the terminal (Miklos Marton)</td><td><a href="https://github.com/Open-Agriculture/AgIsoStack-plus-plus/tree/7518c62923f8c50c0eab045ce35b8e454d04ac15/examples/virtual_terminal/iop_load_tester">7518c62</a></td></tr>
       <tr><td><code>Piano.exe</code></td><td>Piano, for trying the sounds of the terminal</td><td><a href="https://github.com/gunicsba/AgIsoPiano/tree/2265c9e044874b850e3357ac53285b0a91434275">2265c9e</a></td></tr>
       <tr><td><code>TemplateMachine.exe</code></td><td>Template machine, the start of your own implement</td><td><a href="https://github.com/gunicsba/AgIsoImplementBase/releases/tag/v0.3.0">0.3.0</a></td></tr>
+      <tr><td><code>Wolfenstein.exe</code></td><td>Wolfenstein-style game on the terminal</td><td><a href="https://github.com/gunicsba/AgIsoWolfenstein/releases/tag/v0.1.8">0.1.8</a></td></tr>
     </table></div>
 
     <h2>Starting it</h2>
@@ -144,6 +145,13 @@
       <li><b>ALARM 1–3:</b> the three alarm sounds of the terminal. OK takes you back.</li>
     </ul>
     <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/zongora_en.png" alt="Piano on the terminal" width="630" height="480" loading="lazy"><figcaption>Piano on the terminal</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/zongora_midi_en.png" alt="Christmas tunes on the terminal" width="630" height="480" loading="lazy"><figcaption>Christmas tunes on the terminal</figcaption></figure></div>
+    <h3>Wolfenstein: a game on the terminal</h3>
+    <p><code>12_wolfenstein.bat</code> is a small Wolfenstein-style game. It runs as an implement, and the terminal draws it. The first start is slower, while the pictures are uploaded.</p>
+    <ul>
+      <li><b>Moving:</b> Fwd and Back step, Left and Right turn 30 degrees. FIRE shoots or throws.</li>
+      <li><b>Goal:</b> hit all nine enemies, twice each. Food gives ammunition, drinks give health.</li>
+      <li><b>Mode:</b> scarecrows, snowballs, or service technicians and a wrench. New starts a new game.</li>
+    </ul>
     <h3>Template machine: the start of your own</h3>
     <p>It is 12 metres wide with four sections, and that is all on purpose: it is the template of <a href="https://github.com/gunicsba/AgIsoImplementBase">AgIsoImplementBase</a>, which your own implement can start from.</p>
     <ul>
@@ -192,6 +200,7 @@
       <tr><td><a href="https://github.com/Arjan-Woltjer/NeptuneGPS_Triton">Neptune Triton</a> (Arjan Woltjer)</td><td>A whole collection: <b>plough</b>, leveling bucket, planter and sprayer control. The plough also works over ISOBUS.</td><td>Active development</td></tr>
       <tr><td><a href="https://github.com/gunicsba/AgIsoImplementBase">AgIsoImplementBase</a></td><td>A base for your own implement: diagnostics, safe stop, section control and TC are done. The template machine of the trial package.</td><td>Tested on a PC, not yet on a board or a machine</td></tr>
       <tr><td><a href="https://github.com/gunicsba/AgIsoPiano">Piano</a></td><td>For trying the sounds of the terminal. The piano of the trial package.</td><td>Tried with AgIsoVirtualTerminal</td></tr>
+      <tr><td><a href="https://github.com/gunicsba/AgIsoWolfenstein">Wolfenstein</a></td><td>A game on the terminal. The game of the trial package.</td><td>Download for Windows, Linux and macOS</td></tr>
       <tr><td><a href="https://github.com/gunicsba/AgIsoObjectPoolCollection">Object pool collection</a></td><td>Screens (<code>.iop</code>) and device descriptions (<code>.ddop</code>) of real implements, for testing. You can send in your own.</td><td>Growing</td></tr>
     </table></div>
     <p>More: <a href="https://github.com/Open-Agriculture/AgIsoStack-plus-plus/discussions/1035">what others build with AgIsoStack++</a>.</p>

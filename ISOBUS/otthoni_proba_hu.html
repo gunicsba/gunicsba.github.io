@@ -59,7 +59,7 @@
       <li>Mást nem kell telepíteni. Python sem kell már hozzá.</li>
       <li>A programok forráskódja: <a href="https://github.com/gunicsba/can-tcp-hub">hub</a>, <a href="https://github.com/gunicsba/AgIsoStripTill">sávos lazító és traktor</a>, <a href="https://github.com/davidbalogh92/Isobus_Esp_Sprayer">permetező</a>, <a href="https://github.com/davidbalogh92/Isobus_ESP_seeder_V2">vetőgép</a>. Az utóbbi kettő Balogh Dávid munkája, GPL v3 licenccel. A <a href="https://github.com/gunicsba/AgIsoKrumpliulteto">krumpliültető</a>, a <a href="https://github.com/gunicsba/AgIsoRelayBlock">relémodul</a> és a <a href="https://github.com/leompa/ESP32_ISOBUS">fordulatszám-figyelő</a> (leompa munkája) forrása is nyilvános.</li>
     </ul>
-    <p><b>A ZIP tartalma, 2026. december 24-i összeállítás:</b></p>
+    <p><b>A ZIP tartalma, 2026. december 26-i összeállítás:</b></p>
     <div class="tbl"><table>
       <tr><th>Program</th><th>Mi ez</th><th>Verzió</th></tr>
       <tr><td><code>can-tcp-hub.exe</code></td><td>Hub</td><td><a href="https://github.com/gunicsba/can-tcp-hub/releases/tag/v0.1.1">0.1.1</a></td></tr>
@@ -72,6 +72,7 @@
       <tr><td><code>IopLoader.exe</code></td><td>IOP loader, bármilyen képernyőkészlet a terminálra (Marton Miklós)</td><td><a href="https://github.com/Open-Agriculture/AgIsoStack-plus-plus/tree/7518c62923f8c50c0eab045ce35b8e454d04ac15/examples/virtual_terminal/iop_load_tester">7518c62</a></td></tr>
       <tr><td><code>Zongora.exe</code></td><td>Zongora, a terminál hangjainak próbájához</td><td><a href="https://github.com/gunicsba/AgIsoPiano/tree/2265c9e044874b850e3357ac53285b0a91434275">2265c9e</a></td></tr>
       <tr><td><code>Mintagep.exe</code></td><td>Mintagép, a saját munkagéped alapja</td><td><a href="https://github.com/gunicsba/AgIsoImplementBase/releases/tag/v0.3.0">0.3.0</a></td></tr>
+      <tr><td><code>Wolfenstein.exe</code></td><td>Wolfenstein-szerű játék a terminálon</td><td><a href="https://github.com/gunicsba/AgIsoWolfenstein/releases/tag/v0.1.8">0.1.8</a></td></tr>
     </table></div>
 
     <h2>Indítás</h2>
@@ -144,6 +145,13 @@
       <li><b>RIASZT 1–3:</b> a terminál három riasztási hangja. Az OK visszavisz.</li>
     </ul>
     <div class="pics" style="margin:18px 0"><figure><img src="/ISOBUS/otthoni_proba/zongora_hu.png" alt="Zongora a terminálon" width="630" height="480" loading="lazy"><figcaption>Zongora a terminálon</figcaption></figure><figure><img src="/ISOBUS/otthoni_proba/zongora_midi_hu.png" alt="Karácsonyi dallamok a terminálon" width="630" height="480" loading="lazy"><figcaption>Karácsonyi dallamok a terminálon</figcaption></figure></div>
+    <h3>Wolfenstein: játék a terminálon</h3>
+    <p>A <code>12_wolfenstein.bat</code> egy kis Wolfenstein-szerű játék. A munkagép szerepében fut, a képét a terminál rajzolja. Az első indítás lassabb, amíg a képek feltöltődnek. A képernyője angol.</p>
+    <ul>
+      <li><b>Mozgás:</b> Fwd és Back lép, Left és Right fordul 30 fokot. A FIRE lő vagy dob.</li>
+      <li><b>Cél:</b> mind a kilenc ellenfelet el kell találni, mindegyiket kétszer. Az étel lőszert ad, az ital életerőt.</li>
+      <li><b>Mode:</b> madárijesztők, hógolyózás vagy szerelők villáskulccsal. A New új játékot kezd.</li>
+    </ul>
     <h3>Mintagép: a saját géped alapja</h3>
     <p>12 méter széles, négy szakasza van, és szándékosan csak ennyi: az <a href="https://github.com/gunicsba/AgIsoImplementBase">AgIsoImplementBase</a> mintája, amiből a saját munkagéped indulhat. A képernyője angol.</p>
     <ul>
@@ -192,6 +200,7 @@
       <tr><td><a href="https://github.com/Arjan-Woltjer/NeptuneGPS_Triton">Neptune Triton</a> (Arjan Woltjer)</td><td>Egész gyűjtemény: <b>eke</b>, földgyalu, ültetőgép és permetező vezérlése. Az eke ISOBUS-on is megy.</td><td>Aktív fejlesztés</td></tr>
       <tr><td><a href="https://github.com/gunicsba/AgIsoImplementBase">AgIsoImplementBase</a></td><td>Alap saját munkagéphez: diagnosztika, biztonságos leállás, szakaszvezérlés és TC készen. A próbacsomag mintagépe.</td><td>PC-n tesztelve, panelen és gépen még nem</td></tr>
       <tr><td><a href="https://github.com/gunicsba/AgIsoPiano">Zongora</a></td><td>A terminál hangjainak próbájához. A próbacsomag zongorája.</td><td>Az AgIsoVirtualTerminallal kipróbálva</td></tr>
+      <tr><td><a href="https://github.com/gunicsba/AgIsoWolfenstein">Wolfenstein</a></td><td>Játék a terminálon. A próbacsomag játéka.</td><td>Letölthető Windowsra, Linuxra és macOS-re</td></tr>
       <tr><td><a href="https://github.com/gunicsba/AgIsoObjectPoolCollection">Object pool gyűjtemény</a></td><td>Valódi munkagépek képernyői (<code>.iop</code>) és eszközleírásai (<code>.ddop</code>), teszteléshez. A sajátodat is beküldheted.</td><td>Bővül</td></tr>
     </table></div>
     <p>Még több: <a href="https://github.com/Open-Agriculture/AgIsoStack-plus-plus/discussions/1035">ki mire használja az AgIsoStack++-t</a> (angol).</p>
