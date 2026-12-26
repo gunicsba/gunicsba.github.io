@@ -19,6 +19,8 @@ A terminal kiprobalasahoz:
 9_iop_loader.bat          kepernyok nezegetese: huzz ra egy .iop fajlt; n / p lapoz, q kilep. A 8-assal egyszerre ne menjen
 10_zongora.bat            a terminal hangjait probalja: zongora, riasztasi hangok, karacsonyi dallamok.
                           A samples mappaba masolt .mid fajljaidat is lejatssza
+12_wolfenstein.bat        Wolfenstein-szeru jatek, a terminal gombjaival iranyithato (angol kepernyo).
+                          Az elso inditas lassabb, amig a kepek feltoltodnek a terminalra
 
 Portok (mind ugyanaz a busz): 30000 terminal, 30001 TC, 30002 savos lazito, 30003 traktor,
 30004 a tobbi munkagep

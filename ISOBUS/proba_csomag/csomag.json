@@ -54,6 +54,12 @@
       "repo": "https://github.com/gunicsba/AgIsoImplementBase", "commit": "47e87c52314e4cb018d96fc6c0decfac5e9e33ce",
       "source": ".", "licenses": ["LICENSE"],
       "cmake": ["-DCMAKE_CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /MP3"]
+    },
+    {
+      "name": "Wolfenstein", "hu": "Wolfenstein", "en": "Wolfenstein", "target": "AgIsoWolfenstein", "license": "WTFPL",
+      "repo": "https://github.com/gunicsba/AgIsoWolfenstein", "commit": "203bae1bb5d0a0c72caed9b212575614025d24f6",
+      "source": ".", "licenses": ["LICENSE"], "files": ["pool/wolf.iop"],
+      "cmake": ["-DCMAKE_CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /MP3"]
     }
   ]
 }

@@ -19,6 +19,8 @@ For trying the terminal:
 9_iop_loader.bat          looking at screens: drop an .iop file on it; n / p next / previous, q quits. Not together with 8
 10_piano.bat              tries the sounds of the terminal: a piano, alarm sounds, Christmas tunes.
                           Also plays the .mid files you copy into the samples folder
+12_wolfenstein.bat        a Wolfenstein-style game, played with the soft keys of the terminal.
+                          The first start is slower, while the pictures are uploaded to the terminal
 
 Ports (all one bus): 30000 terminal, 30001 TC, 30002 strip-till, 30003 tractor,
 30004 the other implements
