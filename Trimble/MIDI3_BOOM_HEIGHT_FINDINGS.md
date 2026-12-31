@@ -6,6 +6,8 @@ acquired by Trimble in 2017, which is why this sits next to the other Trimble
 notes. Everything here comes from static analysis of the sprayer firmware
 `SPR_MIDI_3 V07.10.05.33.1`. Nothing was confirmed on a live machine.
 
+Part of the [Müller-Elektronik MIDI 3 firmware notes](MIDI3_README.md).
+
 **TL;DR.** Ultrasonic sensors measure the height on each side. Height is a
 bang-bang regulator with a dead band (optionally pulsed) on the mean
 clearance. Tilt uses a complementary filter: angle/slope sensors for the fast
