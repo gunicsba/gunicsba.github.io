@@ -86,6 +86,15 @@
 
     <p>A hubon minden port ugyanaz a busz, egy porton több program is lehet. Így osztottuk ki: <code>30000</code> terminál, <code>30001</code> TC, <code>30002</code> sávos lazító, <code>30003</code> traktor, <code>30004</code> a többi munkagép.</p>
 
+    <h2>ISOBridge Teensyvel</h2>
+    <p>A hub egy ISOBridge firmware-es Teensyhez is csatlakozhat, és azon át egy valódi ISOBUS-hoz:</p>
+    <ol class="steps">
+      <li>A hub oldalán (<code>http://127.0.0.1:30080</code>) a <b>CAN adapterek</b> résznél válaszd az <b>ISOBridge Teensy</b>-t, írd be az IP-címét, például <code>192.168.5.126</code>, és nyomd meg a <b>Csatlakoztatás</b> gombot.</li>
+      <li>A terminál, a TC és a munkagépek maradjanak <b>Proemion CANlink</b> driveren, a hub címén, ahogy fent. A Teensyhez külön ne csatlakoztasd őket.</li>
+    </ol>
+    <p class="note"><b>Valódi traktoron ne indítsd el</b> a <code>3_traktor.bat</code>-ot: kitalált sebességet és TLT-fordulatot küld. A hubot valódi Teensyvel még nem próbáltuk, írd meg, hogyan működik.</p>
+    <p>Az ISOBridge Paulius munkája, <a href="https://github.com/Flodu81/AOG_isobus">Flodu81 (Florian)</a> tette közzé, traktoron <a href="https://github.com/lud86/AgOpenGPS-ISOBridge">lud86</a> próbálta ki. <a href="https://github.com/gunicsba/can-tcp-hub#the-isobridge-protocol">A protokoll leírása és forrásai</a>.</p>
+
     <h2>Mit próbálj ki?</h2>
     <p>A traktor ablakában egy-egy gombot nyomj, Enter nem kell. Minden nyomás kicsit más lépés, a kis- és nagybetű számít:</p>
     <div class="tbl"><table>

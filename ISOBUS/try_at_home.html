@@ -85,6 +85,15 @@
 
     <p>All ports of the hub are the same bus, and a port takes several programs. This is how we use them: <code>30000</code> terminal, <code>30001</code> TC, <code>30002</code> strip-till, <code>30003</code> tractor, <code>30004</code> the other implements.</p>
 
+    <h2>With an ISOBridge Teensy</h2>
+    <p>The hub can also join a Teensy with the ISOBridge firmware, and with it a real ISOBUS:</p>
+    <ol class="steps">
+      <li>On the page of the hub (<code>http://127.0.0.1:30080</code>), under <b>CAN adapters</b>, choose <b>ISOBridge Teensy</b>, enter its IP address, for example <code>192.168.5.126</code>, and press <b>Connect</b>.</li>
+      <li>Leave the terminal, the TC and the implements on <b>Proemion CANlink</b> and the address of the hub, as above. Do not connect them to the Teensy as well.</li>
+    </ol>
+    <p class="note"><b>On a real tractor do not start</b> <code>3_tractor.bat</code>: it sends a made-up speed and PTO speed. We have not tried the hub with a real Teensy yet, so tell us how it goes.</p>
+    <p>ISOBridge is the work of Paulius, published by <a href="https://github.com/Flodu81/AOG_isobus">Flodu81 (Florian)</a>, and <a href="https://github.com/lud86/AgOpenGPS-ISOBridge">lud86</a> tested it on a tractor. <a href="https://github.com/gunicsba/can-tcp-hub#the-isobridge-protocol">The protocol and its sources</a>.</p>
+
     <h2>What to try</h2>
     <p>The tractor window takes single keys, no Enter needed. Every press is a slightly different step, and upper and lower case differ:</p>
     <div class="tbl"><table>
